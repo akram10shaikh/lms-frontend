@@ -35,9 +35,9 @@ export default function Enroll() {
               <Link to="/profile" className="btn btn-primary">
                 Enroll Now
               </Link>
-              <a className="btn btn-secondary" href="#">
+              <Link className="btn btn-secondary" to="/ticket-request">
                 Contact Us
-              </a>
+              </Link>
             </div>
           </div>
 

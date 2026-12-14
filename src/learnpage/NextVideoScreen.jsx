@@ -1,13 +1,13 @@
 import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faPlay, faChevronDown, faChevronUp, faChevronRight, faCalendar, faLink, faKey, faFileAlt, faBell } from '@fortawesome/free-solid-svg-icons';
+import { faPlay, faChevronDown, faCalendar, faLink, faKey, faFileAlt, faBell } from '@fortawesome/free-solid-svg-icons';
 import AfterNavbar from '../components/AfterLoginNavbar';
 import Footer from '../HomePage/footer';
+import CourseSidebar from './CourseSidebar';
 import './NextVideoScreen.css';
 
 const NextVideoScreen = () => {
-  const navigate = useNavigate();
   // Course Content expansion state
   const [contentExpanded, setContentExpanded] = useState({
     basics: false,
@@ -27,51 +27,7 @@ const NextVideoScreen = () => {
     <div className="next-video-container">
       <AfterNavbar />
       <div className="next-video-main" style={{ paddingTop: '72px' }}>
-        {/* Sidebar */}
-        <div className="course-sidebar">
-          <div className="course-header">
-            <h2>Web Development Bootcamp</h2>
-            <Link to="/course-overview" className="overview-link">Overview</Link>
-          </div>
-
-          <div className="sidebar-section">
-            <h4>Course Material</h4>
-            <div className="module-list">
-              <div className="module-item">
-                <span className="module-number">1</span>
-                <span>Module 1</span>
-              </div>
-              <div className="module-item">
-                <span className="module-number">2</span>
-                <span>Module 2</span>
-              </div>
-              <div className="module-item">
-                <span className="module-number">3</span>
-                <span>Module 3</span>
-              </div>
-              <div className="module-item">
-                <span className="module-number">4</span>
-                <span>Module 4</span>
-              </div>
-              <div className="module-item">
-                <span className="module-number">5</span>
-                <span>Module 5</span>
-              </div>
-            </div>
-          </div>
-
-          <div className="sidebar-section">
-            <h4>Grades</h4>
-          </div>
-
-          <div className="sidebar-section" onClick={() => navigate('/notifications')} style={{ cursor: 'pointer' }}>
-            <h4>Notifications</h4>
-          </div>
-
-          <div className="sidebar-section" onClick={() => navigate('/chatwindow')} style={{ cursor: 'pointer' }}>
-            <h4>Chat with Trainer</h4>
-          </div>
-        </div>
+        <CourseSidebar />
 
         {/* Main Content */}
         <div className="main-content">

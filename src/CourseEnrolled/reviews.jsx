@@ -57,21 +57,11 @@ function AuthorCard() {
 }
 
 export default function Reviews() {
-  // Inline responsive grid style
-  const gridStyle = {
-    display: 'grid',
-    gridTemplateColumns: '1fr',
-    gap: '18px',
-    '@media (min-width: 768px)': {
-      gridTemplateColumns: '1fr 320px',
-    },
-  };
-
   return (
     <section id="reviews" className="reviews-section">
       <div className="reviews-inner">
         <h3 className="section-title">Reviews</h3>
-        <div style={gridStyle}>
+        <div className="grid grid-cols-1 gap-[18px] md:grid-cols-[1fr_320px]">
           <div className="reviews-list">
             <ReviewItem
               name="John Doe"

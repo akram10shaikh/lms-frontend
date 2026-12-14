@@ -217,7 +217,13 @@ const AnnouncementPage = () => {
                 {announcement.content}
               </div>
               
-              <a href="#" style={styles.readMore}>Read More &gt;</a>
+              <button
+                type="button"
+                style={{ ...styles.readMore, background: "none", border: "none", padding: 0, cursor: "pointer", font: "inherit" }}
+                onClick={() => navigate("/learnPage")}
+              >
+                Read More &gt;
+              </button>
             </div>
           ))}
         </div>

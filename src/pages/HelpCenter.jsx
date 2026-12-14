@@ -1,13 +1,11 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { 
   faSearch, 
   faChevronRight, 
   faUser, 
-  faBell, 
   faCertificate, 
-  faCheckCircle,
   faClipboardList,
   faHistory,
   faFileAlt,
@@ -21,19 +19,12 @@ import {
   faArrowLeft
 } from '@fortawesome/free-solid-svg-icons';
 import Footer from '../HomePage/footer';
+import useIsMobile from '../hooks/useIsMobile';
 
 const HelpCenter = () => {
   const navigate = useNavigate();
-  const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
+  const isMobile = useIsMobile();
   const [searchQuery, setSearchQuery] = useState('');
-
-  useEffect(() => {
-    const handleResize = () => {
-      setIsMobile(window.innerWidth < 768);
-    };
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
 
   const featuredArticles = [
     { title: 'LearnPro Free Trial', link: '#' },

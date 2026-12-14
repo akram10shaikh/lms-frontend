@@ -6,11 +6,11 @@ const ChatBot = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [message, setMessage] = useState('');
   const [messages, setMessages] = useState([
-    { id: 1, text: 'Hii vishal !', type: 'bot' },
-    { id: 2, text: "I'm learnpro Support Bot! 🤖", type: 'bot' },
-    { id: 3, text: "I'm trained to help with your learning. I can answer questions or help troubleshoot issues on Coursera.", type: 'bot' },
-    { id: 4, text: "Some of my responses may be AI-generated. You can verify the accuracy of my answers in our.", type: 'bot' },
-    { id: 5, text: "What can I help you with? 😊", type: 'bot' },
+    { id: 1, text: 'Hello! Welcome to LearnPro.', type: 'bot' },
+    { id: 2, text: "I'm LearnPro Support Bot!", type: 'bot' },
+    { id: 3, text: "I'm trained to help with your learning. I can answer questions or help troubleshoot issues on LearnPro.", type: 'bot' },
+    { id: 4, text: "Some of my responses may be AI-generated. You can verify the accuracy of my answers in our Help Center.", type: 'bot' },
+    { id: 5, text: "What can I help you with?", type: 'bot' },
   ]);
 
   const handleSendMessage = () => {
@@ -175,8 +175,10 @@ const ChatBot = () => {
 
   if (!isOpen) {
     return (
-      <button 
-        style={styles.chatButton} 
+      <button
+        type="button"
+        aria-label="Open support chat"
+        style={styles.chatButton}
         onClick={() => setIsOpen(true)}
         onMouseEnter={(e) => {
           e.currentTarget.style.transform = 'scale(1.1)';
@@ -196,13 +198,13 @@ const ChatBot = () => {
       <div style={styles.header}>
         <span style={styles.headerTitle}>Chats With Us</span>
         <div style={styles.headerActions}>
-          <button style={styles.headerButton}>
+          <button type="button" aria-label="Chat options" style={styles.headerButton}>
             <FontAwesomeIcon icon={faEllipsisV} />
           </button>
-          <button style={styles.headerButton} onClick={() => setIsOpen(false)}>
+          <button type="button" aria-label="Minimize chat" style={styles.headerButton} onClick={() => setIsOpen(false)}>
             <FontAwesomeIcon icon={faMinus} />
           </button>
-          <button style={styles.headerButton} onClick={() => setIsOpen(false)}>
+          <button type="button" aria-label="Close chat" style={styles.headerButton} onClick={() => setIsOpen(false)}>
             <FontAwesomeIcon icon={faTimes} />
           </button>
         </div>
@@ -234,7 +236,9 @@ const ChatBot = () => {
             onKeyPress={handleKeyPress}
             style={styles.input}
           />
-          <button 
+          <button
+            type="button"
+            aria-label="Send message"
             style={styles.sendButton}
             onClick={handleSendMessage}
           >

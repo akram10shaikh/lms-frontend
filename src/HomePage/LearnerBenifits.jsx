@@ -59,7 +59,7 @@ export default function LearnerBenifits(){
 
           <div className="testimonial-card">
             <div className="t-meta">
-              <img className="t-avatar-img" src="https://images.unsplash.com/photo-1545996124-1b9b8f6b6b60?w=80&q=80" alt="Jane" />
+              <img className="t-avatar-img" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=80&q=80" alt="Jane" />
               <div>
                 <div className="t-name">Jane Watson</div>
                 <div className="t-role">Beta Innovations</div>
@@ -71,7 +71,7 @@ export default function LearnerBenifits(){
 
           <div className="testimonial-card">
             <div className="t-meta">
-              <img className="t-avatar-img" src="https://images.unsplash.com/photo-1545996124-1b9b8f6b6b60?w=80&q=80" alt="Robert" />
+              <img className="t-avatar-img" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=80&q=80" alt="Robert" />
               <div>
                 <div className="t-name">Robert Winger</div>
                 <div className="t-role">Tech Innovations</div>

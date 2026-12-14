@@ -1,4 +1,5 @@
 import React from 'react'
+import { Link } from 'react-router-dom'
 import './homepage.css'
 
 const CourseCard = ({ image, title, author, time, price, oldPrice, rating, reviews, badge }) => {
@@ -9,7 +10,7 @@ const CourseCard = ({ image, title, author, time, price, oldPrice, rating, revie
           <img src={image} alt={title} />
         </div>
         <div className="card-body">
-          <h4>{title}</h4>
+          <h3><Link to="/courses" className="course-link">{title}</Link></h3>
           <div className="card-meta">{author} · {time}</div>
 
           <hr className="card-divider" />
@@ -44,7 +45,7 @@ export default function Topcourses(){
       badge: 'Bestseller'
     },
     {
-      image: 'https://images.unsplash.com/photo-1515165562835-c0ee6a0f03c2?auto=format&fit=crop&w=800&q=80',
+      image: 'https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=800&q=80',
       title: 'Mastering Public Speaking and Presentation',
       author: 'Devon Lane',
       time: '1 hr',
@@ -55,7 +56,7 @@ export default function Topcourses(){
       badge: 'Top Author'
     },
     {
-      image: 'https://images.unsplash.com/photo-1529692236671-f1f1b8f2c1a7?auto=format&fit=crop&w=800&q=80',
+      image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80',
       title: 'Cooking Gourmet Meals at Home',
       author: 'Cameron Williamson',
       time: '2 hr',
@@ -66,7 +67,7 @@ export default function Topcourses(){
       badge: "Editor's Choice"
     },
     {
-      image: 'https://images.unsplash.com/photo-1541745537415-8a0b6504d4b1?auto=format&fit=crop&w=800&q=80',
+      image: 'https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?auto=format&fit=crop&w=800&q=80',
       title: 'Personal Finance Management Essentials',
       author: 'Arlene McCoy',
       time: '30 m',
@@ -81,8 +82,8 @@ export default function Topcourses(){
   return (
     <section className="trending" style={{marginTop:32}}>
       <div className="section-header">
-        <h3>Top New Courses</h3>
-        <a className="all-courses" href="#">All Courses ›</a>
+        <h2>Top New Courses</h2>
+        <Link className="all-courses" to="/courses">All Courses ›</Link>
       </div>
 
       <div className="trending-grid">

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { GoogleLogin } from '@react-oauth/google';
+import SafeGoogleLogin from '../components/SafeGoogleLogin';
 
 const countryCodes = [
   { code: '+93', name: 'Afghanistan' },
@@ -242,14 +242,16 @@ const countryCodes = [
 const PhoneNumber = () => {
   const [phoneNumber, setPhoneNumber] = useState('');
   const [selectedCountryCode, setSelectedCountryCode] = useState('+91');
+  const [phoneError, setPhoneError] = useState('');
   const navigate = useNavigate();
 
   const handleContinue = (e) => {
     e.preventDefault();
     if (!phoneNumber.trim()) {
-      alert('Please enter a valid phone number.');
+      setPhoneError('Please enter a valid phone number.');
       return;
     }
+    setPhoneError('');
     navigate('/verification', { state: { phoneNumber: `${selectedCountryCode} ${phoneNumber}` } });
   };
 
@@ -428,16 +430,24 @@ const PhoneNumber = () => {
               type="tel"
               placeholder="Enter your Phone Number"
               value={phoneNumber}
-              onChange={(e) => setPhoneNumber(e.target.value)}
+              onChange={(e) => {
+                setPhoneNumber(e.target.value);
+                setPhoneError('');
+              }}
               style={inputStyle}
               required
             />
           </div>
+          {phoneError && (
+            <p role="alert" style={{ color: '#b91c1c', fontSize: '0.875rem', marginBottom: '0.75rem' }}>
+              {phoneError}
+            </p>
+          )}
           <button type="submit" style={buttonStyle}>Continue</button>
         </form>
         <div style={dividerStyle}>Or continue with email</div>
         <div style={googleButtonStyle}>
-          <GoogleLogin
+          <SafeGoogleLogin
             onSuccess={handleGoogleLoginSuccess}
             onError={handleGoogleLoginError}
             theme="filled_blue"
@@ -448,7 +458,7 @@ const PhoneNumber = () => {
           Already have an account? <Link to="/login" style={linkStyle}>Login</Link>
         </p>
         <p style={termsTextStyle}>
-          By continuing, you agree to the <a href="#" style={linkStyle}>Terms of Service</a> applicable to LearnPro and confirm you read our <a href="#" style={linkStyle}>Privacy Policy</a>.
+          By continuing, you agree to the <Link to="/help-center" style={linkStyle}>Terms of Service</Link> applicable to LearnPro and confirm you read our <Link to="/help-center" style={linkStyle}>Privacy Policy</Link>.
         </p>
       </div>
       <div style={rightStyle}>

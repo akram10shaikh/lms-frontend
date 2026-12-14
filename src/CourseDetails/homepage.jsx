@@ -33,9 +33,9 @@ export default function CourseDetails() {
               <Link to="/signup" className="btn btn-primary">
                 Enroll Now
               </Link>
-              <a className="btn btn-secondary" href="#">
+              <Link className="btn btn-secondary" to="/ticket-request">
                 Contact Us
-              </a>
+              </Link>
             </div>
           </div>
           <div className="promo-card">

@@ -1,4 +1,5 @@
 import React from 'react'
+import { Link } from 'react-router-dom'
 import './homepage.css'
 import dsIcon from './image/datascience.svg'
 import mbaIcon from './image/mba.svg'
@@ -12,12 +13,12 @@ export default function Intrests(){
   return (
   <>
     <section className="categories">
-      <h4>Choose Your <span className="accent">Area Of Interest</span></h4>
+      <h2>Choose Your <span className="accent">Area Of Interest</span></h2>
       <div className="categories-grid">
         <div className="category-card">
           <div className="cat-left">
             <div className="cat-title">Data Science</div>
-            <a className="cat-sub" href="#">7 Courses</a>
+            <Link className="cat-sub" to="/courses">7 Courses</Link>
           </div>
           <div className="cat-icon"><img src={dsIcon} alt="Data Science"/></div>
         </div>
@@ -25,7 +26,7 @@ export default function Intrests(){
         <div className="category-card">
           <div className="cat-left">
             <div className="cat-title">MBA Course</div>
-            <a className="cat-sub" href="#">11 Courses</a>
+            <Link className="cat-sub" to="/courses">11 Courses</Link>
           </div>
           <div className="cat-icon"><img src={mbaIcon} alt="MBA"/></div>
         </div>
@@ -33,7 +34,7 @@ export default function Intrests(){
         <div className="category-card">
           <div className="cat-left">
             <div className="cat-title">AI & ML</div>
-            <a className="cat-sub" href="#">10 Courses</a>
+            <Link className="cat-sub" to="/courses">10 Courses</Link>
           </div>
           <div className="cat-icon"><img src={aiIcon} alt="AI & ML"/></div>
         </div>
@@ -41,7 +42,7 @@ export default function Intrests(){
         <div className="category-card">
           <div className="cat-left">
             <div className="cat-title">Software & Tech</div>
-            <a className="cat-sub" href="#">42 Courses</a>
+            <Link className="cat-sub" to="/courses">42 Courses</Link>
           </div>
           <div className="cat-icon"><img src={codeIcon} alt="Software & Tech"/></div>
         </div>

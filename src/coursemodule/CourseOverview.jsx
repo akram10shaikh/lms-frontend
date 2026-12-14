@@ -1,22 +1,18 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import ChatPage from './components/ChatPage'; 
+import ChatPage from './components/ChatPage';
 import NotificationPage from './components/NotificationPage';
+import CourseShell from './components/CourseShell';
 import './CourseOverview.css';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faClock, faLink, faKey, faFileAlt, faMagnifyingGlass, faPlay, faChevronDown, faClipboard,faEnvelope } from '@fortawesome/free-solid-svg-icons';
-import logo from './image/logo.png';
-import avatar from './image/avatar.png';
-import { faLinkedin, faFacebook, faXTwitter, faWhatsapp } from '@fortawesome/free-brands-svg-icons';
-
+import { faClock, faLink, faKey, faFileAlt, faPlay, faClipboard } from '@fortawesome/free-solid-svg-icons';
 
 const Dashboard = () => {
-  const [isExpanded, setIsExpanded] = useState(false);
-   const [showDropdown, setShowDropdown] = useState(false);
-  const [activeIndex, setActiveIndex] = useState(2); 
+  const [activeIndex, setActiveIndex] = useState(2);
   const [showMore, setShowMore] = useState(false);
   const [activeHeader, setActiveHeader] = useState('my-learnings');
-   const navigate = useNavigate();
+  const [activeTab, setActiveTab] = useState('course');
+  const navigate = useNavigate();
 
   const handleModule1Click = () => {
     navigate('/module1');
@@ -27,163 +23,28 @@ const Dashboard = () => {
   };
 
   const handleAssignmentClick = () => {
-    navigate('/assignment')
+    navigate('/assignment');
   };
-
-  const goToNotifications = () => {
-  navigate("/notification");
-};
 
   const toggleAccordion = (index) => {
     setActiveIndex(activeIndex === index ? null : index);
   };
 
-  const toggleModules = () => {
-    setIsExpanded(!isExpanded);
-  };
-  
   const toggleMore = () => {
     setShowMore(!showMore);
   };
-  const [showSharePopup, setShowSharePopup] = useState(false);
-  const [activeTab, setActiveTab] = useState('course');
-
 
   return (
-
-    <div className="dashboard-container">
-                 <header className="learning-header">
-        <div className="logo-container">
-          <span className="logo-icon"><img src={logo} alt='logo'></img></span>
-          <h1>LearnPro</h1>
-        </div>
-        <div className='search-container'>
-            <FontAwesomeIcon icon={faMagnifyingGlass} className='search-icon'/>
-            <input className="search-bar"  placeholder="What do you like to learn ?" />
-        </div>
-        <div className="header-buttons">
-          <button
-            className={`header-btns ${activeHeader === 'my-learnings' ? 'active' : ''}`}
-            onClick={() => setActiveHeader('my-learnings')}
-          >
-            My Learnings
-          </button>
-          <button
-            className={`header-btn ${activeHeader === 'announcements' ? 'active' : ''}`}
-            onClick={() => setActiveHeader('announcements')}
-          >
-            Announcements
-          </button>
-          <div className="profile-wrapper" onClick={() => setShowDropdown(!showDropdown)}>
-      <img src={avatar} alt="Profile" className="profile-image" />
-      <FontAwesomeIcon icon={faChevronDown} className="dropdown-icon" />
-      {showDropdown && (
-        <div className="dropdown-menu">
-    <p>My Profile</p>
-    <p>Settings</p>
-    <p>Logout</p>
-    <p onClick={() => {
-      setShowSharePopup(true);
-      setShowDropdown(false); 
-    }}>
-      Share
-    </p>
-  </div>
-      )}
-    </div>
-        </div>
-      </header>
-
-      {showSharePopup && (
-        <div className="share-overlay" onClick={() => setShowSharePopup(false)}>
-          <div className="share-popup" onClick={(e) => e.stopPropagation()}>
-            <h3>Share this page</h3>
-            <p>Show your friends what they can learn on LearnPro</p>
-      
-            <div className="share-icons">
-              <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://learnpro.com/courses/web-development" target="_blank" rel="noopener noreferrer">
-                <FontAwesomeIcon icon={faLinkedin} className="icon" />
-                <span>LinkedIn</span>
-              </a>
-              <a href="mailto:?subject=Check%20this%20course&body=https://learnpro.com/courses/web-development">
-                <FontAwesomeIcon icon={faEnvelope} className="icon" />
-                <span>Email</span>
-              </a>
-              <a href="https://wa.me/?text=https://learnpro.com/courses/web-development" target="_blank" rel="noopener noreferrer">
-                <FontAwesomeIcon icon={faWhatsapp} className="icon" />
-                <span>WhatsApp</span>
-              </a>
-              <a href="https://www.facebook.com/sharer/sharer.php?u=https://learnpro.com/courses/web-development" target="_blank" rel="noopener noreferrer">
-                <FontAwesomeIcon icon={faFacebook} className="icon" />
-                <span>Facebook</span>
-              </a>
-              <a href="https://twitter.com/share?url=https://learnpro.com/courses/web-development" target="_blank" rel="noopener noreferrer">
-                <FontAwesomeIcon icon={faXTwitter} className="icon" />
-                <span>X</span>
-              </a>
-            </div>
-      
-            <div className="copy-section">
-              <input type="text" value="https://learnpro.com/courses/web-development" readOnly />
-              <button onClick={() => {
-                navigator.clipboard.writeText('https://learnpro.com/courses/web-development');
-                setShowSharePopup(false); // Auto close on copy
-              }}>
-                COPY
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-
-      <div className="dashboard-body">
-        <div className="sidebar">
-      <h3 className="sidebar-title">Web Development Bootcamp</h3>
-
-      <ul className="sidebar-list">
-        <li
-  className={`sidebar-link ${activeTab === 'course' ? 'active' : ''}`}
-  onClick={() => setActiveTab('course')}
->
-  Overview
-</li>
-
-        <li className="sidebar-link dropdown" onClick={toggleModules}>
-          <span>Course Material</span>
-          <span className="arrow">{isExpanded ? '▲' : '▼'}</span>
-        </li>
-
-        {isExpanded && (
-          <ul className="module-list">
-            <li onClick={handleModule1Click} style={{ cursor: 'pointer' }}>
-        <span className="dot" /> Module 1
-      </li>
-            <li><span className="dot" /> Module 2</li>
-            <li><span className="dot" /> Module 3</li>
-            <li><span className="dot" /> Module 4</li>
-            <li><span className="dot" /> Module 5</li>
-          </ul>
-        )}
-
-        <li className="sidebar-link">Grades</li>
-        <li
-  className={`sidebar-link ${activeTab === 'notification' ? 'active' : ''}`}
-  onClick={() => setActiveTab('notification')}
->
-  Notification
-</li>
-        
-<li
-  className={`sidebar-link ${activeTab === 'chat' ? 'active' : ''}`}
-  onClick={() => navigate('/chatwindow')}
-  style={{ cursor: 'pointer' }}
->
-  Chat with Trainer
-</li>
-
-      </ul>
-    </div>
-
+    <CourseShell
+      activeHeader={activeHeader}
+      onMyLearningsClick={() => setActiveHeader('my-learnings')}
+      onAnnouncementsClick={() => setActiveHeader('announcements')}
+      activeSidebarTab={activeTab}
+      onOverviewClick={() => setActiveTab('course')}
+      onNotificationsClick={() => setActiveTab('notification')}
+      onModule1Click={handleModule1Click}
+      notificationLabel="Notification"
+    >
         <main className="content">
 
           {activeTab === 'course' && (
@@ -194,21 +55,21 @@ const Dashboard = () => {
       <div className="batch-item">
         <FontAwesomeIcon icon={faClock} />
         <div>
-          <a href="#">Meeting timing</a>
+          <span className="font-medium text-blue-600">Meeting timing</span>
           <p>10:30 AM - 3:00 PM</p>
         </div>
       </div>
       <div className="batch-item">
         <FontAwesomeIcon icon={faLink} />
         <div>
-          <a href="#">Meeting Link</a>
+          <a href="https://meet.google.com/abc-de" target="_blank" rel="noopener noreferrer">Meeting Link</a>
           <p>https://meet.google.com/abc-de</p>
         </div>
       </div>
       <div className="batch-item">
         <FontAwesomeIcon icon={faKey} />
         <div>
-          <a href="#">Meeting Password</a>
+          <span className="font-medium text-blue-600">Meeting Password</span>
           <p>923 9146</p>
         </div>
       </div>
@@ -422,8 +283,7 @@ const Dashboard = () => {
   </div>
 </footer>
         </main>
-      </div>
-    </div>
+    </CourseShell>
   );
 };
 

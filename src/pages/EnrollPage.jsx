@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
 function EnrollPage({ showLoadingMessage }) {
 
     const originalPrice = 3500;
@@ -7,15 +8,18 @@ function EnrollPage({ showLoadingMessage }) {
     const [applied, setApplied] = useState(false);
     const [isLoading, setIsLoading] = useState(false);
     const [showCoupons, setShowCoupons] = useState(false);
+    const [couponError, setCouponError] = useState("");
+    const [paymentStatus, setPaymentStatus] = useState("");
 
     const handleApply = () => {
         if (coupon.trim().toUpperCase() === "LEARNPRO50") {
             setDiscount(500); // For example, ₹500 off
             setApplied(true);
+            setCouponError("");
         } else {
             setDiscount(0);
             setApplied(false);
-            alert("Invalid coupon code!");
+            setCouponError("Invalid coupon code!");
         }
     };
 
@@ -23,17 +27,15 @@ function EnrollPage({ showLoadingMessage }) {
 
     const handleViewAllCoupons = () => {
         setShowCoupons(!showCoupons);
-
-        // alert("Showing all available coupons!");
     };
 
     const handlePaySubmit = () => {
         setIsLoading(true);
-        console.log("Payment done!");
+        setPaymentStatus("");
 
         setTimeout(() => {
             setIsLoading(false);
-            alert("Payment successful!"); // optional
+            setPaymentStatus("Payment successful!");
         }, 1000);
     };
 
@@ -99,8 +101,13 @@ function EnrollPage({ showLoadingMessage }) {
                         </button>
 
                         {applied && (
-                            <p className="mt-2 text-green-600 font-medium">
+                            <p role="status" className="mt-2 text-green-600 font-medium">
                                 Coupon Applied! ₹500 discount has been added.
+                            </p>
+                        )}
+                        {couponError && (
+                            <p role="alert" className="mt-2 text-red-600 font-medium">
+                                {couponError}
                             </p>
                         )}
                         <br />
@@ -144,12 +151,18 @@ function EnrollPage({ showLoadingMessage }) {
 
                         <p className="text-sm">
                             By completing your purchase, you agree to these{" "}
-                            <a href="#" className="text-blue-600 font-semibold">
+                            <Link to="/help-center" className="text-blue-600 font-semibold">
                                 Terms of Use
-                            </a>
+                            </Link>
                         </p>
                     </div>
 
+
+                    {paymentStatus && (
+                        <p role="status" className="mt-4 text-green-700 font-semibold">
+                            {paymentStatus}
+                        </p>
+                    )}
 
                     <button className="w-[300px] sm:w-[300px] md:w-[400px] lg:w-[550px] bg-blue-600 hover:bg-blue-800 text-white py-3 rounded mt-6" onClick={handlePaySubmit}>
                         Pay ₹{totalPrice}

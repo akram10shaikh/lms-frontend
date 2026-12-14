@@ -1,13 +1,13 @@
 import React, { useState, useEffect } from 'react';
-import { Link, useNavigate, useLocation } from 'react-router-dom';
-import { GoogleLogin } from '@react-oauth/google';
+import { Link, useNavigate } from 'react-router-dom';
+import SafeGoogleLogin from '../components/SafeGoogleLogin';
 
 const Verification = () => {
   const [otp, setOtp] = useState(['', '', '', '', '', '']);
   const [remainingTime, setRemainingTime] = useState(60);
+  const [statusMessage, setStatusMessage] = useState('');
+  const [errorMessage, setErrorMessage] = useState('');
   const navigate = useNavigate();
-  const location = useLocation();
-  const phoneNumber = location.state?.phoneNumber || 'Unknown';
 
   const handleOtpChange = (e, index) => {
     const value = e.target.value;
@@ -37,16 +37,19 @@ const Verification = () => {
     e.preventDefault();
     const otpCode = otp.join('');
     if (otpCode.length === 6) {
-      alert(`Verification successful with code: ${otpCode}`);
+      setErrorMessage('');
+      setStatusMessage('Verification successful.');
       navigate('/enroll'); // Redirect to Enroll Page after verification
     } else {
-      alert('Please enter a valid 6-digit OTP.');
+      setStatusMessage('');
+      setErrorMessage('Please enter a valid 6-digit OTP.');
     }
   };
 
   const handleResendCode = () => {
     setRemainingTime(60);
-    alert('A new verification code has been sent.');
+    setErrorMessage('');
+    setStatusMessage('A new verification code has been sent.');
   };
 
   const handleGoogleLoginSuccess = (credentialResponse) => {
@@ -247,13 +250,23 @@ const Verification = () => {
               {remainingTime === 0 ? 'Resend code' : "Didn't receive code?"}
             </span>
           </div>
+          {errorMessage && (
+            <p role="alert" style={{ color: '#b91c1c', fontSize: '0.875rem', marginBottom: '0.75rem' }}>
+              {errorMessage}
+            </p>
+          )}
+          {statusMessage && (
+            <p role="status" style={{ color: '#065f46', fontSize: '0.875rem', marginBottom: '0.75rem' }}>
+              {statusMessage}
+            </p>
+          )}
           <button type="submit" style={verifyButtonStyle}>
             Verify
           </button>
         </form>
         <div style={dividerStyle}>Or continue with email</div>
         <div style={googleButtonStyle}>
-          <GoogleLogin
+          <SafeGoogleLogin
             onSuccess={handleGoogleLoginSuccess}
             onError={handleGoogleLoginError}
             theme="filled_blue"
@@ -265,13 +278,13 @@ const Verification = () => {
         </p>
         <p style={termsTextStyle}>
           By continuing, you agree to the{' '}
-          <a href="#" style={linkStyle}>
+          <Link to="/help-center" style={linkStyle}>
             Terms of Service
-          </a>{' '}
+          </Link>{' '}
           applicable to LearnPro and confirm you read our{' '}
-          <a href="#" style={linkStyle}>
+          <Link to="/help-center" style={linkStyle}>
             Privacy Policy
-          </a>
+          </Link>
           .
         </p>
       </div>
