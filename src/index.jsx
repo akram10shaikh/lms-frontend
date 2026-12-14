@@ -7,13 +7,20 @@ import { GoogleOAuthProvider } from '@react-oauth/google';
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 
-const googleClientId =
-  import.meta.env.VITE_GOOGLE_CLIENT_ID || import.meta.env.REACT_APP_GOOGLE_CLIENT_ID || '';
+const googleClientId = (
+  import.meta.env.VITE_GOOGLE_CLIENT_ID ||
+  import.meta.env.REACT_APP_GOOGLE_CLIENT_ID ||
+  ''
+).trim();
 
 root.render(
-  <GoogleOAuthProvider clientId={googleClientId}>
+  googleClientId ? (
+    <GoogleOAuthProvider clientId={googleClientId}>
+      <App />
+    </GoogleOAuthProvider>
+  ) : (
     <App />
-  </GoogleOAuthProvider>
+  )
 );
 
 

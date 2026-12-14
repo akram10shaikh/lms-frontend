@@ -6,6 +6,30 @@ import { FiMail } from "react-icons/fi";
 import { useAuth } from '../context/AuthContext';
 import { getSafeErrorMessage, getSafeRedirectPath } from '../api/authClient';
 
+const GoogleLoginButton = ({ isSubmitting, onSuccess, onError }) => {
+  const login = useGoogleLogin({
+    onSuccess,
+    onError,
+    flow: 'implicit',
+  });
+
+  return (
+    <button
+      type="button"
+      disabled={isSubmitting}
+      onClick={() => login()}
+      className="w-full bg-blue-600 text-white py-3 rounded-lg font-medium hover:bg-blue-700 transition flex items-center justify-center gap-2 disabled:opacity-60"
+    >
+      <img
+        src="https://www.svgrepo.com/show/475656/google-color.svg"
+        alt="Google"
+        className="w-5 h-5"
+      />
+      Continue with Google
+    </button>
+  );
+};
+
 const LoginPage = () => {
   const navigate = useNavigate();
   const location = useLocation();
@@ -73,13 +97,13 @@ const LoginPage = () => {
     }
   };
 
-  const login = useGoogleLogin({
-    onSuccess: handleGoogleLogin,
-    onError: () => {
-      setAuthError("Google Sign-In failed. Please try again.");
-    },
-    flow: 'implicit',
-  });
+  const hasGoogleClientId = Boolean(
+    (
+      import.meta.env.VITE_GOOGLE_CLIENT_ID ||
+      import.meta.env.REACT_APP_GOOGLE_CLIENT_ID ||
+      ''
+    ).trim()
+  );
 
   const togglePasswordVisibility = () => {
     setShowPassword(!showPassword);
@@ -166,19 +190,31 @@ const LoginPage = () => {
               <span className="text-sm text-gray-500">Or continue with</span>
               <hr className="w-1/3 border-t border-gray-300" />
             </div>
-            <button
-              type="button"
-              disabled={isSubmitting}
-              onClick={login}
-              className="w-full bg-blue-600 text-white py-3 rounded-lg font-medium hover:bg-blue-700 transition flex items-center justify-center gap-2 disabled:opacity-60"
-            >
-              <img
-                src="https://www.svgrepo.com/show/475656/google-color.svg"
-                alt="Google"
-                className="w-5 h-5"
+            {hasGoogleClientId ? (
+              <GoogleLoginButton
+                isSubmitting={isSubmitting}
+                onSuccess={handleGoogleLogin}
+                onError={() => {
+                  setAuthError("Google Sign-In failed. Please try again.");
+                }}
               />
-              Continue with Google
-            </button>
+            ) : (
+              <button
+                type="button"
+                disabled={isSubmitting}
+                onClick={() => {
+                  setAuthError("Google Sign-In is not configured. Please sign in with email and password.");
+                }}
+                className="w-full bg-blue-600 text-white py-3 rounded-lg font-medium hover:bg-blue-700 transition flex items-center justify-center gap-2 disabled:opacity-60"
+              >
+                <img
+                  src="https://www.svgrepo.com/show/475656/google-color.svg"
+                  alt="Google"
+                  className="w-5 h-5"
+                />
+                Continue with Google
+              </button>
+            )}
             <p className="text-sm text-center text-gray-600">
               New to LearnPro?{" "}
               <Link to="/signup" className="text-blue-600 hover:underline font-medium">
