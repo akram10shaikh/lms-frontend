@@ -43,14 +43,14 @@ test('renders landing page hero heading', () => {
   expect(screen.getByRole('heading', { level: 1, name: /Get Lifetime Deal/i })).toBeInTheDocument();
 });
 
-test('renders 404 page for unknown routes', () => {
+test('renders 404 page for unknown routes', async () => {
   renderAppAt('/nonexistent-qa-route');
-  expect(screen.getByText(/Page not found/i)).toBeInTheDocument();
+  expect(await screen.findByText(/Page not found/i)).toBeInTheDocument();
 });
 
-test('renders coupon enrollment page at /enroll', () => {
+test('renders coupon enrollment page at /enroll', async () => {
   renderAppAt('/enroll');
-  expect(screen.getByPlaceholderText(/Enter coupon code/i)).toBeInTheDocument();
+  expect(await screen.findByPlaceholderText(/Enter coupon code/i)).toBeInTheDocument();
 });
 
 test('navbar Filters button navigates to /courses', () => {
@@ -59,13 +59,17 @@ test('navbar Filters button navigates to /courses', () => {
   expect(window.location.pathname).toBe('/courses');
 });
 
-test('/login and /courses/advanced-frontend have no dead # links', () => {
+test('/login and /courses/advanced-frontend have no dead # links', async () => {
   const { unmount } = renderAppAt('/login');
+  await screen.findByRole('button', { name: /Login to Learn/i });
   const loginHashLinks = screen.queryAllByRole('link').filter((a) => a.getAttribute('href') === '#');
   expect(loginHashLinks).toHaveLength(0);
   unmount();
 
   renderAppAt('/courses/advanced-frontend');
+  await waitFor(() => {
+    expect(screen.queryByText(/^Loading\.\.\.$/)).not.toBeInTheDocument();
+  });
   const courseHashLinks = screen.queryAllByRole('link').filter((a) => a.getAttribute('href') === '#');
   expect(courseHashLinks).toHaveLength(0);
 });
@@ -76,7 +80,7 @@ test('unauthenticated users are redirected to /login from private routes', async
     await waitFor(() => {
       expect(window.location.pathname).toBe('/login');
     });
-    expect(screen.getByRole('button', { name: /Login to Learn/i })).toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: /Login to Learn/i })).toBeInTheDocument();
     unmount();
   }
 });

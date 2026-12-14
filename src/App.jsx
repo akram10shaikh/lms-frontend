@@ -1,49 +1,60 @@
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import BeforeLoginNavbar from './components/BeforeLoginNavbar';
 import AfterLoginNavbar from './components/AfterLoginNavbar';
 import RequireAuth from './components/RequireAuth';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import HomePage from './HomePage/homepage';
-import LearnPage from './learnpage/LearnPage';
-import LearnCourseOverview from './learnpage/CourseOverview';
-import NextVideoScreen from './learnpage/NextVideoScreen';
-import ModulePage from './learnpage/ModulePage';
-import ProfilePopup from './pages/ProfilePopup';
-import EnrollPage from './pages/EnrollPage';
-import MyProfile from './pages/MyProfile';
-import LoginPage from './pages/LoginPage';
-import SignUp from './pages/SignUp';
-import PhoneNumber from './pages/PhoneNumber';
-import Verification from './pages/Verification';
-import Enroll from './CourseEnrolled/Enroll';
-import Nocoupon from './pages/Nocoupon';
-import CourseOverview from './coursemodule/CourseOverview';
-import Module1Page from './coursemodule/Module1Page';
-import QuizPage from './coursemodule/QuizPages';
-import Quiz1Page from './coursemodule/Quiz1Page';
-import QuizAnswer from './coursemodule/QuizAnswer';
-import AssignmentPage from './coursemodule/AssignmentPage';
-import NotificationPage from './coursemodule/components/NotificationPage';
-import ChatWindowPage from './coursemodule/components/ChatWindowPage';
-import AnnouncementPage from './learnpage/Announcement';
-import CourseDetails from './CourseDetails/homepage';
-import Home from './AfterLogin/Home';
-import Settings from './pages/Settings';
-import CommunicationPreferences from './pages/CommunicationPreferences';
-import CalendarSync from './pages/CalendarSync';
-import MyAccomplishments from './pages/MyAccomplishments';
-import HelpCenter from './pages/HelpCenter';
-import MyPurchases from './pages/MyPurchases';
-import Payment from './pages/Payment';
-import Certificate from './pages/Certificate';
-import ThankInstructor from './pages/ThankInstructor';
-import AccountNotifications from './pages/AccountNotifications';
-import Refunds from './pages/Refunds';
-import TicketRequest from './pages/TicketRequest';
-import ChatBot from './components/ChatBot';
-import SetupAccount from './pages/SetupAccount';
-import NotFound from './pages/NotFound';
+
+const LearnPage = lazy(() => import('./learnpage/LearnPage'));
+const LearnCourseOverview = lazy(() => import('./learnpage/CourseOverview'));
+const NextVideoScreen = lazy(() => import('./learnpage/NextVideoScreen'));
+const ModulePage = lazy(() => import('./learnpage/ModulePage'));
+const ProfilePopup = lazy(() => import('./pages/ProfilePopup'));
+const EnrollPage = lazy(() => import('./pages/EnrollPage'));
+const MyProfile = lazy(() => import('./pages/MyProfile'));
+const LoginPage = lazy(() => import('./pages/LoginPage'));
+const SignUp = lazy(() => import('./pages/SignUp'));
+const PhoneNumber = lazy(() => import('./pages/PhoneNumber'));
+const Verification = lazy(() => import('./pages/Verification'));
+const Enroll = lazy(() => import('./CourseEnrolled/Enroll'));
+const Nocoupon = lazy(() => import('./pages/Nocoupon'));
+const CourseOverview = lazy(() => import('./coursemodule/CourseOverview'));
+const Module1Page = lazy(() => import('./coursemodule/Module1Page'));
+const QuizPage = lazy(() => import('./coursemodule/QuizPages'));
+const Quiz1Page = lazy(() => import('./coursemodule/Quiz1Page'));
+const QuizAnswer = lazy(() => import('./coursemodule/QuizAnswer'));
+const AssignmentPage = lazy(() => import('./coursemodule/AssignmentPage'));
+const NotificationPage = lazy(() => import('./coursemodule/components/NotificationPage'));
+const ChatWindowPage = lazy(() => import('./coursemodule/components/ChatWindowPage'));
+const AnnouncementPage = lazy(() => import('./learnpage/Announcement'));
+const CourseDetails = lazy(() => import('./CourseDetails/homepage'));
+const Home = lazy(() => import('./AfterLogin/Home'));
+const Settings = lazy(() => import('./pages/Settings'));
+const CommunicationPreferences = lazy(() => import('./pages/CommunicationPreferences'));
+const CalendarSync = lazy(() => import('./pages/CalendarSync'));
+const MyAccomplishments = lazy(() => import('./pages/MyAccomplishments'));
+const HelpCenter = lazy(() => import('./pages/HelpCenter'));
+const MyPurchases = lazy(() => import('./pages/MyPurchases'));
+const Payment = lazy(() => import('./pages/Payment'));
+const Certificate = lazy(() => import('./pages/Certificate'));
+const ThankInstructor = lazy(() => import('./pages/ThankInstructor'));
+const AccountNotifications = lazy(() => import('./pages/AccountNotifications'));
+const Refunds = lazy(() => import('./pages/Refunds'));
+const TicketRequest = lazy(() => import('./pages/TicketRequest'));
+const ChatBot = lazy(() => import('./components/ChatBot'));
+const SetupAccount = lazy(() => import('./pages/SetupAccount'));
+const NotFound = lazy(() => import('./pages/NotFound'));
+
+const RouteFallback = () => (
+  <div
+    role="status"
+    aria-live="polite"
+    className="flex min-h-[40vh] items-center justify-center text-sm text-gray-500"
+  >
+    Loading...
+  </div>
+);
 
 const AppRoutes = () => {
   const location = useLocation();
@@ -75,7 +86,8 @@ const AppRoutes = () => {
   return (
     <>
       {shouldShowNavBar && (isAuthenticated ? <AfterLoginNavbar /> : <BeforeLoginNavbar />)}
-      <Routes>
+      <Suspense fallback={<RouteFallback />}>
+        <Routes>
         {/* Public routes */}
         <Route path="/" element={<HomePage />} />
         <Route path="/login" element={<LoginPage />} />
@@ -123,8 +135,11 @@ const AppRoutes = () => {
         </Route>
 
         <Route path="*" element={<NotFound />} />
-      </Routes>
-      <ChatBot />
+        </Routes>
+      </Suspense>
+      <Suspense fallback={null}>
+        <ChatBot />
+      </Suspense>
     </>
   );
 };
