@@ -1,20 +1,13 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faCog, faEnvelope, faKey, faDesktop, faChevronRight, faArrowLeft } from '@fortawesome/free-solid-svg-icons';
+import { faCog, faEnvelope, faKey, faDesktop, faArrowLeft } from '@fortawesome/free-solid-svg-icons';
 import Footer from '../HomePage/footer';
+import useIsMobile from '../hooks/useIsMobile';
 
 const AccountNotifications = () => {
   const navigate = useNavigate();
-  const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
-
-  useEffect(() => {
-    const handleResize = () => {
-      setIsMobile(window.innerWidth < 768);
-    };
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
+  const isMobile = useIsMobile();
 
   const accountSettings = [
     'Set up your LearnPro account',
@@ -261,9 +254,9 @@ const AccountNotifications = () => {
                 Set up your LearnPro account
               </Link>
               {accountSettings.slice(1).map((item, index) => (
-                <a key={index} href="#" style={styles.linkItem}>
+                <Link key={index} to="/settings" style={styles.linkItem}>
                   {item}
-                </a>
+                </Link>
               ))}
             </div>
           </div>
@@ -276,9 +269,9 @@ const AccountNotifications = () => {
             </div>
             <div style={styles.linksList}>
               {emailNotifications.map((item, index) => (
-                <a key={index} href="#" style={styles.linkItem}>
+                <Link key={index} to="/communication-preferences" style={styles.linkItem}>
                   {item}
-                </a>
+                </Link>
               ))}
             </div>
           </div>
@@ -291,9 +284,9 @@ const AccountNotifications = () => {
             </div>
             <div style={styles.linksList}>
               {loginIssues.map((item, index) => (
-                <a key={index} href="#" style={styles.linkItem}>
+                <Link key={index} to="/help-center" style={styles.linkItem}>
                   {item}
-                </a>
+                </Link>
               ))}
             </div>
           </div>
@@ -306,9 +299,9 @@ const AccountNotifications = () => {
             </div>
             <div style={styles.linksList}>
               {usingLearnPro.map((item, index) => (
-                <a key={index} href="#" style={styles.linkItem}>
+                <Link key={index} to="/help-center" style={styles.linkItem}>
                   {item}
-                </a>
+                </Link>
               ))}
             </div>
           </div>

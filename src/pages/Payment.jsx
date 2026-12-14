@@ -1,21 +1,14 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faArrowLeft } from '@fortawesome/free-solid-svg-icons';
 import Footer from '../HomePage/footer';
+import useIsMobile from '../hooks/useIsMobile';
 
 const Payment = () => {
   const navigate = useNavigate();
-  const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
+  const isMobile = useIsMobile();
   const [selectedPayment, setSelectedPayment] = useState('credit');
-
-  useEffect(() => {
-    const handleResize = () => {
-      setIsMobile(window.innerWidth < 768);
-    };
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
 
   const styles = {
     container: {
@@ -335,13 +328,17 @@ const Payment = () => {
             {/* Terms */}
             <p style={styles.termsText}>
               By continuing to payment, I agree to the{' '}
-              <span style={styles.termsLink}>Terms of Use</span>,{' '}
-              <span style={styles.termsLink}>Refund Policy</span>, and{' '}
-              <span style={styles.termsLink}>Privacy Policy</span>.
+              <Link to="/help-center" style={styles.termsLink}>Terms of Use</Link>,{' '}
+              <Link to="/refunds" style={styles.termsLink}>Refund Policy</Link>, and{' '}
+              <Link to="/help-center" style={styles.termsLink}>Privacy Policy</Link>.
             </p>
 
             {/* Continue Button */}
-            <button style={styles.continueButton}>
+            <button
+              type="button"
+              style={styles.continueButton}
+              onClick={() => navigate('/my-purchases', { state: { paymentMethod: selectedPayment, paymentSubmitted: true } })}
+            >
               Continue to Payment
             </button>
           </div>

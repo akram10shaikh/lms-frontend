@@ -1,16 +1,17 @@
 import React, { useState, useEffect } from 'react';
-import { Link, useNavigate, useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import AfterNavbar from '../components/AfterLoginNavbar';
 import Footer from '../HomePage/footer';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faUser, faEnvelope, faCalendar, faBars, faTrophy, faShoppingCart, faQuestionCircle, faCreditCard, faHeart, faBell, faTicketAlt } from '@fortawesome/free-solid-svg-icons';
+import useIsMobile from '../hooks/useIsMobile';
 
 const CommunicationPreferences = () => {
-  const navigate = useNavigate();
   const location = useLocation();
-  const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
+  const isMobile = useIsMobile(769);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [activeItem, setActiveItem] = useState('communication');
+  const [saveMessage, setSaveMessage] = useState('');
   
   // Toggle states for notifications
   const [optOutAll, setOptOutAll] = useState(false);
@@ -25,15 +26,10 @@ const CommunicationPreferences = () => {
   }, [location.state]);
 
   useEffect(() => {
-    const handleResize = () => {
-      setIsMobile(window.innerWidth <= 768);
-      if (window.innerWidth > 768) {
-        setSidebarOpen(false);
-      }
-    };
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
+    if (!isMobile) {
+      setSidebarOpen(false);
+    }
+  }, [isMobile]);
 
   const sidebarItems = [
     { id: 'account', label: 'Account', icon: faUser, path: '/settings' },
@@ -56,7 +52,7 @@ const CommunicationPreferences = () => {
       surveys,
     };
     localStorage.setItem('communicationPreferences', JSON.stringify(preferences));
-    alert('Preferences saved successfully!');
+    setSaveMessage('Preferences saved successfully!');
   };
 
   // Load preferences from localStorage
@@ -238,6 +234,12 @@ const CommunicationPreferences = () => {
               Each course may send three types of emails. Announcements are sent from your course instructor, and may include special events, new materials, and learning or job resources exclusively offered to those enrolled in the course. Reminders are related to your course progress, such as deadline reminders. Discussion Forums notifies you of replies on one of your threads, likes/dislikes or any other communication directed towards you. You can choose whether or not you want to subscribe to each of these types of emails for each course.
             </p>
           </div>
+
+          {saveMessage && (
+            <div role="status" style={{ marginBottom: 12, padding: '10px 14px', borderRadius: 8, backgroundColor: '#ecfdf5', color: '#065f46', border: '1px solid #a7f3d0', fontSize: 14 }}>
+              {saveMessage}
+            </div>
+          )}
 
           {/* Save Button */}
           <button style={styles.saveButton} onClick={handleSaveDetails}>

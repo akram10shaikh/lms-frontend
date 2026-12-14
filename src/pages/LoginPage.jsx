@@ -1,23 +1,31 @@
 import React, { useState } from "react";
 import { FaEye, FaEyeSlash } from 'react-icons/fa';
 import { useGoogleLogin } from "@react-oauth/google";
-import axios from 'axios';
-import { useNavigate } from 'react-router-dom';
-import { FiLock, FiMail } from "react-icons/fi";
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { FiMail } from "react-icons/fi";
+import { useAuth } from '../context/AuthContext';
+import { getSafeErrorMessage, getSafeRedirectPath } from '../api/authClient';
 
-const LoginPage = ({ setIsLoggedIn }) => {
+const LoginPage = () => {
   const navigate = useNavigate();
+  const location = useLocation();
+  const { login: authenticate, loginWithGoogle } = useAuth();
   const [showPassword, setShowPassword] = useState(false);
   const [email, setEmail] = useState("");
   const [emailError, setEmailError] = useState("");
   const [password, setPassword] = useState("");
   const [passwordError, setPasswordError] = useState("");
+  const [authError, setAuthError] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleLogin = (e) => {
+  const redirectTarget = getSafeRedirectPath(location.state?.from?.pathname, "/home");
+
+  const handleLogin = async (e) => {
     e.preventDefault();
-    
+    setAuthError("");
+
     let hasError = false;
-    
+
     // Validate email
     if (!email.trim()) {
       setEmailError("Please enter your email");
@@ -26,7 +34,7 @@ const LoginPage = ({ setIsLoggedIn }) => {
       setEmailError("Please enter a valid email address");
       hasError = true;
     }
-    
+
     // Validate password
     if (!password.trim()) {
       setPasswordError("Please enter your password");
@@ -35,30 +43,40 @@ const LoginPage = ({ setIsLoggedIn }) => {
       setPasswordError("Password must be at least 6 characters");
       hasError = true;
     }
-    
-    // Only redirect if no errors
-    if (!hasError) {
-      setIsLoggedIn(true);
-      navigate("/home");
+
+    if (hasError) {
+      return;
+    }
+
+    setIsSubmitting(true);
+    try {
+      await authenticate(email, password);
+      navigate(redirectTarget, { replace: true });
+    } catch (err) {
+      setAuthError(getSafeErrorMessage(err, "Invalid email or password."));
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
   const handleGoogleLogin = async (credentialResponse) => {
+    setAuthError("");
+    setIsSubmitting(true);
     try {
-      console.log("Google Sign-In successful!");
-      setIsLoggedIn(true);
-      navigate("/home");
+      const token = credentialResponse?.credential || credentialResponse?.access_token;
+      await loginWithGoogle(token);
+      navigate(redirectTarget, { replace: true });
     } catch (err) {
-      console.error("Google Sign-In failed:", err);
-      alert("Google Sign-In failed");
+      setAuthError(getSafeErrorMessage(err, "Google Sign-In failed. Please try again."));
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
   const login = useGoogleLogin({
     onSuccess: handleGoogleLogin,
     onError: () => {
-      console.log('Google Login Failed');
-      alert('Google Login Failed');
+      setAuthError("Google Sign-In failed. Please try again.");
     },
     flow: 'implicit',
   });
@@ -77,16 +95,26 @@ const LoginPage = ({ setIsLoggedIn }) => {
           <h1 className="text-3xl font-bold text-gray-800 mb-8">
             Start your journey with a <span className="text-blue-600">secure login</span>
           </h1>
-          <form className="space-y-6">
+          <form className="space-y-6" onSubmit={handleLogin}>
+            {authError && (
+              <div
+                role="alert"
+                className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+              >
+                {authError}
+              </div>
+            )}
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">Email</label>
               <div className="relative">
                 <input
                   type="email"
+                  autoComplete="email"
                   value={email}
                   onChange={(e) => {
                     setEmail(e.target.value);
                     setEmailError("");
+                    setAuthError("");
                   }}
                   placeholder="Enter Email"
                   className={`w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 ${emailError ? "border-red-500 focus:ring-red-500" : "border-gray-300 focus:ring-blue-500"}`}
@@ -100,44 +128,49 @@ const LoginPage = ({ setIsLoggedIn }) => {
               <div className="relative">
                 <input
                   type={showPassword ? "text" : "password"}
+                  autoComplete="current-password"
                   value={password}
                   onChange={(e) => {
                     setPassword(e.target.value);
                     setPasswordError("");
+                    setAuthError("");
                   }}
-                  placeholder="Create Password"
+                  placeholder="Enter Password"
                   className={`w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 ${passwordError ? "border-red-500 focus:ring-red-500" : "border-gray-300 focus:ring-blue-500"}`}
                 />
-                <div
-                  className="absolute right-3 top-3 cursor-pointer text-gray-400"
+                <button
+                  type="button"
+                  aria-label={showPassword ? "Hide password" : "Show password"}
+                  className="absolute right-3 top-3 cursor-pointer text-gray-400 bg-transparent border-0"
                   onClick={togglePasswordVisibility}
                 >
                   {showPassword ? <FaEyeSlash /> : <FaEye />}
-                </div>
+                </button>
               </div>
               {passwordError && <p className="text-sm text-red-500 mt-1">{passwordError}</p>}
               <div className="text-right mt-1">
-                <a href="#" className="text-sm text-blue-600 hover:underline">
-                  Forget Password?
-                </a>
+                <Link to="/help-center" className="text-sm text-blue-600 hover:underline">
+                  Forgot Password?
+                </Link>
               </div>
             </div>
             <button
               type="submit"
-              onClick={handleLogin}
-              className="w-full bg-blue-600 text-white py-3 rounded-lg font-medium hover:bg-blue-700 transition"
+              disabled={isSubmitting}
+              className="w-full bg-blue-600 text-white py-3 rounded-lg font-medium hover:bg-blue-700 transition disabled:opacity-60"
             >
-              Login to Learn
+              {isSubmitting ? "Signing in..." : "Login to Learn"}
             </button>
             <div className="flex items-center justify-center gap-4">
               <hr className="w-1/3 border-t border-gray-300" />
-              <span className="text-sm text-gray-500">Or continue with email</span>
+              <span className="text-sm text-gray-500">Or continue with</span>
               <hr className="w-1/3 border-t border-gray-300" />
             </div>
             <button
               type="button"
+              disabled={isSubmitting}
               onClick={login}
-              className="w-full bg-blue-600 text-white py-3 rounded-lg font-medium hover:bg-blue-700 transition flex items-center justify-center gap-2"
+              className="w-full bg-blue-600 text-white py-3 rounded-lg font-medium hover:bg-blue-700 transition flex items-center justify-center gap-2 disabled:opacity-60"
             >
               <img
                 src="https://www.svgrepo.com/show/475656/google-color.svg"
@@ -148,19 +181,19 @@ const LoginPage = ({ setIsLoggedIn }) => {
             </button>
             <p className="text-sm text-center text-gray-600">
               New to LearnPro?{" "}
-              <a href="/signup" className="text-blue-600 hover:underline font-medium">
+              <Link to="/signup" className="text-blue-600 hover:underline font-medium">
                 Sign Up
-              </a>
+              </Link>
             </p>
             <p className="text-xs text-gray-500 text-center">
               By continuing, you agree to the{" "}
-              <a href="#" className="text-blue-500 hover:underline">
+              <Link to="/help-center" className="text-blue-500 hover:underline">
                 Terms of Service
-              </a>{" "}
+              </Link>{" "}
               applicable to LearnPro and confirm you have read our{" "}
-              <a href="#" className="text-blue-500 hover:underline">
+              <Link to="/help-center" className="text-blue-500 hover:underline">
                 Privacy Policy
-              </a>
+              </Link>
               .
             </p>
           </form>

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faPlay, faChevronDown, faChevronUp, faCheck, faChevronRight, faChevronLeft } from '@fortawesome/free-solid-svg-icons';
+import { faPlay, faChevronDown, faChevronRight, faChevronLeft } from '@fortawesome/free-solid-svg-icons';
 import AfterNavbar from '../components/AfterLoginNavbar';
 import Footer from '../HomePage/footer';
 import './CourseOverview.css';

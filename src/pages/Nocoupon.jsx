@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 
 const Nocoupon = () => {
     return (
@@ -56,7 +57,7 @@ const Nocoupon = () => {
                         <p className="text-gray-600">₹3,099</p>
                     </div>
                     <p className="text-sm text-gray-500 mt-4">
-                        By completing your purchase, you agree to these <a href="#" className="text-blue-600">Terms of Use</a>
+                        By completing your purchase, you agree to these <Link to="/help-center" className="text-blue-600">Terms of Use</Link>
                     </p>
                 </div>
                 {/* Pay Button */}

@@ -23,19 +23,19 @@ export default function Footer() {
         }}
       >
         <div className="footer-section" style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '6px', marginRight: '30px' }}>
-          <h5 style={{ fontSize: '16px', fontWeight: '600', marginBottom: '10px', color: '#111827' }}>About</h5>
+          <h2 style={{ fontSize: '16px', fontWeight: '600', marginBottom: '10px', color: '#111827' }}>About</h2>
           <p style={{ fontSize: '14px', color: '#6b7280', margin: '6px 0', cursor: 'pointer' }}>What We Offer</p>
           <p style={{ fontSize: '14px', color: '#6b7280', margin: '6px 0', cursor: 'pointer' }}>Leadership</p>
           <p style={{ fontSize: '14px', color: '#6b7280', margin: '6px 0', cursor: 'pointer' }}>Careers</p>
         </div>
         <div className="footer-section" style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '6px', marginRight: '30px' }}>
-          <h5 style={{ fontSize: '16px', fontWeight: '600', marginBottom: '10px', color: '#111827' }}>Terms</h5>
+          <h2 style={{ fontSize: '16px', fontWeight: '600', marginBottom: '10px', color: '#111827' }}>Terms</h2>
           <p style={{ fontSize: '14px', color: '#6b7280', margin: '6px 0', cursor: 'pointer' }}>Privacy</p>
           <p style={{ fontSize: '14px', color: '#6b7280', margin: '6px 0', cursor: 'pointer' }}>Help Center</p>
           <p style={{ fontSize: '14px', color: '#6b7280', margin: '6px 0', cursor: 'pointer' }}>Contact</p>
         </div>
         <div className="footer-section" style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '6px', marginRight: '30px' }}>
-          <h5 style={{ fontSize: '16px', fontWeight: '600', marginBottom: '10px', color: '#111827' }}>Follow Us</h5>
+          <h2 style={{ fontSize: '16px', fontWeight: '600', marginBottom: '10px', color: '#111827' }}>Follow Us</h2>
           <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" style={{ fontSize: '14px', color: '#6b7280', textDecoration: 'none', transition: 'color 0.3s' }}>Facebook</a>
           <a href="https://x.com/?lang=en" target="_blank" rel="noopener noreferrer" style={{ fontSize: '14px', color: '#6b7280', textDecoration: 'none', transition: 'color 0.3s' }}>Twitter</a>
           <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" style={{ fontSize: '14px', color: '#6b7280', textDecoration: 'none', transition: 'color 0.3s' }}>LinkedIn</a>

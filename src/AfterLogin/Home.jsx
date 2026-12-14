@@ -74,28 +74,28 @@ const Intrests = () => {
                     <div className="category-card">
                         <div className="cat-left">
                             <div className="cat-title">Data Science</div>
-                            <a className="cat-sub" href="#">7 Courses</a>
+                            <Link className="cat-sub" to="/courses">7 Courses</Link>
                         </div>
                         <div className="cat-icon"><img src={dsIcon} alt="Data Science" /></div>
                     </div>
                     <div className="category-card">
                         <div className="cat-left">
                             <div className="cat-title">MBA Course</div>
-                            <a className="cat-sub" href="#">11 Courses</a>
+                            <Link className="cat-sub" to="/courses">11 Courses</Link>
                         </div>
                         <div className="cat-icon"><img src={mbaIcon} alt="MBA" /></div>
                     </div>
                     <div className="category-card">
                         <div className="cat-left">
                             <div className="cat-title">AI & ML</div>
-                            <a className="cat-sub" href="#">10 Courses</a>
+                            <Link className="cat-sub" to="/courses">10 Courses</Link>
                         </div>
                         <div className="cat-icon"><img src={aiIcon} alt="AI & ML" /></div>
                     </div>
                     <div className="category-card">
                         <div className="cat-left">
                             <div className="cat-title">Software & Tech</div>
-                            <a className="cat-sub" href="#">42 Courses</a>
+                            <Link className="cat-sub" to="/courses">42 Courses</Link>
                         </div>
                         <div className="cat-icon"><img src={codeIcon} alt="Software & Tech" /></div>
                     </div>
@@ -136,7 +136,7 @@ const Topcourses = () => {
             badge: 'Bestseller'
         },
         {
-            image: 'https://images.unsplash.com/photo-1515165562835-c0ee6a0f03c2?auto=format&fit=crop&w=800&q=80',
+            image: 'https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=800&q=80',
             title: 'Mastering Public Speaking and Presentation',
             author: 'Devon Lane',
             time: '1 hr',
@@ -147,7 +147,7 @@ const Topcourses = () => {
             badge: 'Top Author'
         },
         {
-            image: 'https://images.unsplash.com/photo-1529692236671-f1f1b8f2c1a7?auto=format&fit=crop&w=800&q=80',
+            image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80',
             title: 'Cooking Gourmet Meals at Home',
             author: 'Cameron Williamson',
             time: '2 hr',
@@ -158,7 +158,7 @@ const Topcourses = () => {
             badge: "Editor's Choice"
         },
         {
-            image: 'https://images.unsplash.com/photo-1541745537415-8a0b6504d4b1?auto=format&fit=crop&w=800&q=80',
+            image: 'https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?auto=format&fit=crop&w=800&q=80',
             title: 'Personal Finance Management Essentials',
             author: 'Arlene McCoy',
             time: '30 m',
@@ -173,7 +173,7 @@ const Topcourses = () => {
         <section className="trending" style={{ marginTop: 32 }}>
             <div className="section-header">
                 <h3>Top New Courses</h3>
-                <a className="all-courses" href="#">All Courses ›</a>
+                <Link className="all-courses" to="/courses">All Courses ›</Link>
             </div>
             <div className="trending-grid">
                 {courses.map((c, i) => (
@@ -237,7 +237,7 @@ const LearnerBenifits = () => {
                     </div>
                     <div className="testimonial-card">
                         <div className="t-meta">
-                            <img className="t-avatar-img" src="https://images.unsplash.com/photo-1545996124-1b9b8f6b6b60?w=80&q=80" alt="Jane" />
+                            <img className="t-avatar-img" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=80&q=80" alt="Jane" />
                             <div>
                                 <div className="t-name">Jane Watson</div>
                                 <div className="t-role">Beta Innovations</div>
@@ -248,7 +248,7 @@ const LearnerBenifits = () => {
                     </div>
                     <div className="testimonial-card">
                         <div className="t-meta">
-                            <img className="t-avatar-img" src="https://images.unsplash.com/photo-1545996124-1b9b8f6b6b60?w=80&q=80" alt="Robert" />
+                            <img className="t-avatar-img" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=80&q=80" alt="Robert" />
                             <div>
                                 <div className="t-name">Robert Winger</div>
                                 <div className="t-role">Tech Innovations</div>
@@ -306,38 +306,38 @@ const Footer = () => {
                     <div className="footer-column">
                         <h4>About</h4>
                         <ul>
-                            <li><a href="#">What We Offer</a></li>
-                            <li><a href="#">Leadership</a></li>
-                            <li><a href="#">Careers</a></li>
+                            <li><Link to="/courses">What We Offer</Link></li>
+                            <li><Link to="/help-center">Leadership</Link></li>
+                            <li><Link to="/help-center">Careers</Link></li>
                         </ul>
                     </div>
                     <div className="footer-column">
                         <h4>Terms</h4>
                         <ul>
-                            <li><a href="#">Privacy</a></li>
-                            <li><a href="#">Help Center</a></li>
-                            <li><a href="#">Contact</a></li>
+                            <li><Link to="/help-center">Privacy</Link></li>
+                            <li><Link to="/help-center">Help Center</Link></li>
+                            <li><Link to="/ticket-request">Contact</Link></li>
                         </ul>
                     </div>
                     <div className="footer-column">
                         <h4>Follow Us</h4>
                         <ul>
-                            <li><a href="#">Facebook</a></li>
-                            <li><a href="#">Twitter</a></li>
-                            <li><a href="#">LinkedIn</a></li>
-                            <li><a href="#">Youtube</a></li>
+                            <li><a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+                            <li><a href="https://x.com/?lang=en" target="_blank" rel="noopener noreferrer">Twitter</a></li>
+                            <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+                            <li><a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">Youtube</a></li>
                         </ul>
                     </div>
                 </div>
                 <div className="footer-badges">
-                    <a className="store-badge appstore" href="#" aria-label="Download on the App Store">
+                    <a className="store-badge appstore" href="https://apps.apple.com/" target="_blank" rel="noopener noreferrer" aria-label="Download on the App Store">
                         <span className="store-icon"></span>
                         <span className="store-text">
                             <small>Download on the</small>
                             <strong>App Store</strong>
                         </span>
                     </a>
-                    <a className="store-badge playstore" href="#" aria-label="Get it on Google Play">
+                    <a className="store-badge playstore" href="https://play.google.com/store" target="_blank" rel="noopener noreferrer" aria-label="Get it on Google Play">
                         <span className="store-icon">▶</span>
                         <span className="store-text">
                             <small>GET IT ON</small>
@@ -360,7 +360,7 @@ const Home = () => {
                         Get Lifetime <span className="accent">Deal</span>
                     </h1>
                     <p className="hero-sub">Access to all on-demand courses</p>
-                    <button className="cta">Redeem Now</button>
+                    <Link className="cta" to="/enroll">Redeem Now</Link>
                 </div>
                 <div className="hero-image">
                     <img src={homestudent} alt="student" />
@@ -369,7 +369,7 @@ const Home = () => {
             <section className="trending">
                 <div className="section-header">
                     <h3>Trending Courses</h3>
-                    <a className="all-courses" href="#">All Courses ›</a>
+                    <Link className="all-courses" to="/courses">All Courses ›</Link>
                 </div>
                 <div className="trending-grid">
                     <TrendingCard
@@ -386,7 +386,7 @@ const Home = () => {
                         badge="Top Author"
                     />
                     <TrendingCard
-                        image="https://images.unsplash.com/photo-1532614431035-c5a0b1d0b7b4?auto=format&fit=crop&w=800&q=80"
+                        image="https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?auto=format&fit=crop&w=800&q=80"
                         altImage="https://images.unsplash.com/photo-1508385082359-fc77a9b1a019?auto=format&fit=crop&w=800&q=80"
                         title="Ultimate Cybersecurity Fundamental for Beginners"
                         author="Jacob Jones"
@@ -410,7 +410,7 @@ const Home = () => {
                         badge="Top Author"
                     />
                     <TrendingCard
-                        image="https://images.unsplash.com/photo-1531497865144-0463e7b1b6d7?auto=format&fit=crop&w=800&q=80"
+                        image="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=800&q=80"
                         altImage="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80"
                         title="Artificial Intelligence with Python"
                         author="Jenny Wilson"

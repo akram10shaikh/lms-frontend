@@ -3,28 +3,22 @@ import { useNavigate } from "react-router-dom";
 import "./Quiz1Page.css";
 import AfterNavbar from "../components/AfterLoginNavbar";
 import Footer from "../HomePage/footer";
+import useIsMobile from "../hooks/useIsMobile";
 
 const Quiz1Page = () => {
   const navigate = useNavigate();
   const [expandedModule, setExpandedModule] = useState("Module 1");
-  const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
-  const [isSmallMobile, setIsSmallMobile] = useState(window.innerWidth <= 480);
+  const isMobile = useIsMobile(769);
+  const isSmallMobile = useIsMobile(481);
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   const modules = ["Module 1", "Module 2", "Module 3", "Module 4", "Module 5"];
 
   useEffect(() => {
-    const handleResize = () => {
-      setIsMobile(window.innerWidth <= 768);
-      setIsSmallMobile(window.innerWidth <= 480);
-      if (window.innerWidth > 768) {
-        setSidebarOpen(false);
-      }
-    };
-
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
+    if (!isMobile) {
+      setSidebarOpen(false);
+    }
+  }, [isMobile]);
 
   const styles = {
     pageWrapper: {

@@ -10,22 +10,7 @@
   min-height: calc(100vh - 72px);
 }
 
-/* Reuse sidebar styles from NextVideoScreen.css (classes already exist) */
-
-.module-list {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.module-item-link {
-  text-decoration: none;
-  color: inherit;
-}
-
-.module-item-link .module-item {
-  cursor: pointer;
-}
+/* Sidebar styles live in CourseSidebar.css */
 
 .module-page-content {
   flex: 1;

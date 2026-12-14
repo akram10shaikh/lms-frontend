@@ -3,7 +3,9 @@ import { useNavigate, Link } from 'react-router-dom';
 import { FaEye, FaEyeSlash } from 'react-icons/fa';
 import logo from './image/logo.png';
 import { GoogleLogin } from '@react-oauth/google';
-import axios from 'axios';
+import { useAuth } from '../context/AuthContext';
+import { getSafeErrorMessage } from '../api/authClient';
+import './SignUp.css';
 
 const SignupPage = () => {
   const [showPassword, setShowPassword] = useState(false);
@@ -18,6 +20,8 @@ const SignupPage = () => {
     role: 'student',
   });
   const navigate = useNavigate();
+  const { loginWithGoogle } = useAuth();
+  const [authError, setAuthError] = useState('');
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -35,282 +39,29 @@ const SignupPage = () => {
       confirm_password: formData.confirm_password.trim(),
     };
     if (!trimmed.full_name || !trimmed.email || !trimmed.phone_number || !trimmed.date_of_birth || !trimmed.password || !trimmed.confirm_password) {
-      alert("Please fill in all fields.");
+      setAuthError("Please fill in all fields.");
       return;
     }
     if (trimmed.password !== trimmed.confirm_password) {
-      alert("Passwords do not match.");
+      setAuthError("Passwords do not match.");
       return;
     }
+    setAuthError("");
     navigate('/phone');
   };
 
   const handleGoogleLogin = async (credentialResponse) => {
+    setAuthError('');
     try {
-      const res = await axios.post(
-        `${process.env.REACT_APP_API_URL}/accounts/google-login/`,
-        { token: credentialResponse.credential }
-      );
-      alert(res.data.message || "Google Sign-In successful!");
+      await loginWithGoogle(credentialResponse?.credential);
       navigate('/phone');
     } catch (err) {
-      alert("Google Sign-In failed");
+      setAuthError(getSafeErrorMessage(err, 'Google Sign-In failed. Please try again.'));
     }
   };
 
   return (
     <>
-      <style>
-        {`
-          * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-          }
-          body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-          }
-          .signup-container {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            background: #ffffff;
-          }
-          .signup-box {
-            display: flex;
-            width: 100%;
-            max-width: 1400px;
-            height: 100vh;
-
-          }
-          .form-section {
-            flex: 1;
-            padding: 40px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-          }
-          .logo-container {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 20px;
-          }
-          .logo-container h1 {
-            font-size: 28px;
-            font-weight: 600;
-            color: #4F46E5;
-          }
-          .form-section h3 {
-            margin-bottom: 30px;
-            font-size: 28px;
-            font-weight: 400;
-            color: #333;
-            line-height: 1.4;
-          }
-          .highlight {
-            color: #4F46E5;
-            font-weight: 500;
-          }
-          .signup-form {
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-          }
-          .form-group {
-            display: flex;
-            gap: 20px;
-          }
-          .form-group input {
-            flex: 1;
-            padding: 14px 16px;
-            border-radius: 8px;
-            border: 1px solid #d1d5db;
-            font-size: 14px;
-            outline: none;
-            transition: border-color 0.2s;
-          }
-          .form-group input:focus {
-            border-color: #4F46E5;
-          }
-          .input-wrapper,
-          .password-wrapper {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-          }
-          .input-wrapper label,
-          .password-wrapper label {
-            margin-bottom: 8px;
-            font-size: 14px;
-            font-weight: 500;
-            color: #374151;
-          }
-          .password-wrapper {
-            position: relative;
-          }
-          .password-wrapper input {
-            padding-right: 45px;
-          }
-          .eye-icon {
-            position: absolute;
-            right: 14px;
-            bottom: 14px;
-            cursor: pointer;
-            color: #9ca3af;
-            font-size: 18px;
-          }
-          .signup-btn {
-            width: 100%;
-            max-width: 280px;
-            padding: 14px;
-            background: #4F46E5;
-            color: white;
-            border-radius: 8px;
-            border: none;
-            margin: 20px auto 0;
-            font-size: 16px;
-            font-weight: 500;
-            cursor: pointer;
-            transition: background 0.2s;
-            display: block;
-          }
-          .signup-btn:hover {
-            background: #4338CA;
-          }
-          .divider {
-            text-align: center;
-            margin: 20px auto;
-            font-size: 14px;
-            color: #6b7280;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 15px;
-            max-width: 280px;
-            width: 100%;
-          }
-          .divider::before,
-          .divider::after {
-            content: '';
-            flex: 1;
-            height: 1px;
-            background: #d1d5db;
-          }
-          .google-btn {
-            width: 100%;
-            max-width: 280px;
-            margin: 0 auto;
-            padding: 2px;
-            background: transparent;
-            border-radius: 8px;
-            display: flex;
-            justify-content: center;
-          }
-          .google-btn > div {
-            width: 100% !important;
-          }
-          .terms,
-          .login-text {
-            text-align: center;
-            margin-top: 20px;
-            font-size: 13px;
-            color: #6b7280;
-          }
-          .terms b,
-          .login-text b {
-            color: #111827;
-          }
-          .login-text a {
-            color: #4F46E5;
-            text-decoration: none;
-          }
-          .login-text a:hover {
-            text-decoration: underline;
-          }
-          /* Image Section */
-          .image-section {
-            flex: 1;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            position: relative;
-            background: #f8fafc;
-          }
-          .vertical-blue-bar {
-            position: absolute;
-            width: 90px;
-            height: 120%;
-            background: #4F46E5;
-            left: 43%;
-            z-index: 1;
-          }
-          .image-card {
-            width: 450px;
-            height: 520px;
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            grid-template-rows: repeat(2, 1fr);
-            gap: 12px;
-            z-index: 2;
-            position: relative;
-          }
-          .image-card img:not(.center-logo) {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            border-radius: 40px;
-          }
-          .image-card img:nth-child(1) {
-            border-top-left-radius: 80px;
-          }
-          .image-card img:nth-child(2) {
-            border-top-right-radius: 80px;
-          }
-          .image-card img:nth-child(3) {
-            border-bottom-left-radius: 80px;
-          }
-          .image-card img:nth-child(4) {
-            border-bottom-right-radius: 80px;
-          }
-          .center-logo {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 70px;
-            height: 70px;
-            border-radius: 20px;
-            padding: 15px;
-            background: white;
-            z-index: 10;
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
-          }
-          /* Responsive */
-          @media (max-width: 1024px) {
-            .signup-box {
-              flex-direction: column;
-            }
-            .image-section {
-              display: none;
-            }
-            .form-section {
-              padding: 30px;
-            }
-          }
-          @media (max-width: 768px) {
-            .form-group {
-              flex-direction: column;
-              gap: 15px;
-            }
-            .signup-btn,
-            .google-btn {
-              max-width: 100%;
-            }
-          }
-        `}
-      </style>
       <div className="signup-container">
         <div className="signup-box">
           {/* Form Section */}
@@ -323,6 +74,11 @@ const SignupPage = () => {
               Start your journey with a <span className="highlight">sign up</span> to learn.
             </h3>
             <form className="signup-form" onSubmit={handleSubmit}>
+              {authError && (
+                <div role="alert" style={{ color: '#b91c1c', background: '#fef2f2', border: '1px solid #fecaca', borderRadius: 8, padding: '10px 12px', marginBottom: 12, fontSize: 14 }}>
+                  {authError}
+                </div>
+              )}
               <div className="form-group">
                 <div className="input-wrapper">
                   <label>Full Name</label>

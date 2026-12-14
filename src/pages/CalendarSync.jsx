@@ -1,15 +1,14 @@
 import React, { useState, useEffect } from 'react';
-import { Link, useNavigate, useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import AfterNavbar from '../components/AfterLoginNavbar';
 import Footer from '../HomePage/footer';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faUser, faEnvelope, faCalendar, faBars, faTrophy, faShoppingCart, faQuestionCircle, faCreditCard, faHeart, faBell, faTicketAlt } from '@fortawesome/free-solid-svg-icons';
-import { faGoogle, faApple } from '@fortawesome/free-brands-svg-icons';
+import useIsMobile from '../hooks/useIsMobile';
 
 const CalendarSync = () => {
-  const navigate = useNavigate();
   const location = useLocation();
-  const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
+  const isMobile = useIsMobile(768);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [autoSync, setAutoSync] = useState(true);
   const [activeItem, setActiveItem] = useState('calendar');
@@ -21,15 +20,10 @@ const CalendarSync = () => {
   }, [location.state]);
 
   useEffect(() => {
-    const handleResize = () => {
-      setIsMobile(window.innerWidth < 768);
-      if (window.innerWidth > 768) {
-        setSidebarOpen(false);
-      }
-    };
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
+    if (!isMobile) {
+      setSidebarOpen(false);
+    }
+  }, [isMobile]);
 
   const sidebarItems = [
     { id: 'account', label: 'Account', icon: faUser, path: '/settings' },

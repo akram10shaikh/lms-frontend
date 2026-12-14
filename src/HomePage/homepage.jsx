@@ -19,7 +19,7 @@ const TrendingCard = ({ image, altImage, title, author, time, price, oldPrice, r
 					<img src={src} alt={title} />
 				</div>
 				<div className="card-body">
-					<h4>{link ? <Link to={link} className="course-link">{title}</Link> : title}</h4>
+					<h3>{link ? <Link to={link} className="course-link">{title}</Link> : title}</h3>
 					<div className="card-meta">{author} · {time}</div>
 
 					<hr className="card-divider" />
@@ -42,14 +42,14 @@ const TrendingCard = ({ image, altImage, title, author, time, price, oldPrice, r
 
 export default function HomePage() {
 	return (
-		<div className="homepage-root">
+		<main className="homepage-root">
 			<section className="hero">
 				<div className="hero-content">
 					<h1>
 						Get Lifetime <span className="accent">Deal</span>
 					</h1>
 					<p className="hero-sub">Access to all on-demand courses</p>
-					<button className="cta">Redeem Now</button>
+					<Link className="cta" to="/enroll">Redeem Now</Link>
 				</div>
 
 				{/* Student image on the right - placed lower to avoid nav overlap */}
@@ -63,8 +63,8 @@ export default function HomePage() {
 
 			<section className="trending">
 				<div className="section-header">
-					<h3>Trending Courses</h3>
-					<a className="all-courses" href="#">All Courses ›</a>
+					<h2>Trending Courses</h2>
+					<Link className="all-courses" to="/courses">All Courses ›</Link>
 				</div>
 
 				<div className="trending-grid">
@@ -83,9 +83,10 @@ export default function HomePage() {
 					/>
 
 					<TrendingCard
-						image="https://images.unsplash.com/photo-1532614431035-c5a0b1d0b7b4?auto=format&fit=crop&w=800&q=80"
+						image="https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?auto=format&fit=crop&w=800&q=80"
 						altImage="https://images.unsplash.com/photo-1508385082359-fc77a9b1a019?auto=format&fit=crop&w=800&q=80"
 						title="Ultimate Cybersecurity Fundamental for Beginners"
+						link="/courses"
 						author="Jacob Jones"
 						time="3:30 hr"
 						price="12.99"
@@ -99,6 +100,7 @@ export default function HomePage() {
 						image="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=800&q=80"
 						altImage="https://images.unsplash.com/photo-1526045612212-70caf35c14df?auto=format&fit=crop&w=800&q=80"
 						title="Digital User Experience Design Essentials"
+						link="/courses"
 						author="Cody Fisher"
 						time="2 hr"
 						price="10.99"
@@ -109,9 +111,10 @@ export default function HomePage() {
 					/>
 
 					<TrendingCard
-						image="https://images.unsplash.com/photo-1531497865144-0463e7b1b6d7?auto=format&fit=crop&w=800&q=80"
+						image="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=800&q=80"
 						altImage="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80"
 						title="Artificial Intelligence with Python"
+						link="/courses"
 						author="Jenny Wilson"
 						time="1:30 hr"
 						price="10.99"
@@ -127,6 +130,6 @@ export default function HomePage() {
 
 
 			<Footer />
-		</div>
+		</main>
 	)
 }
