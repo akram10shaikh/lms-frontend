@@ -5,12 +5,21 @@ import avatar from '../learnpage/image/avatar.png';
 import './AfterLoginNavbar.css';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faSliders, faChevronDown } from '@fortawesome/free-solid-svg-icons';
+import { useAuth } from '../context/AuthContext';
 
 const AfterNavbar = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [profileDropdownOpen, setProfileDropdownOpen] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
+  const { logout } = useAuth();
+
+  const handleLogout = async (e) => {
+    e.stopPropagation();
+    setProfileDropdownOpen(false);
+    await logout();
+    navigate('/login', { replace: true });
+  };
 
   const handleFilterClick = () => {
     const trimmed = searchQuery.trim();
@@ -85,7 +94,14 @@ const AfterNavbar = () => {
             <div className="profile-dropdown">
               <Link to="/myProfile" className="dropdown-link">Profile</Link>
               <Link to="/settings" className="dropdown-link">Settings</Link>
-              <Link to="/login" className="dropdown-link">Logout</Link>
+              <button
+                type="button"
+                className="dropdown-link"
+                style={{ width: '100%', textAlign: 'left', background: 'none', border: 'none', cursor: 'pointer', font: 'inherit' }}
+                onClick={handleLogout}
+              >
+                Logout
+              </button>
             </div>
           )}
         </div>

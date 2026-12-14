@@ -2,6 +2,8 @@ import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-route
 import { useState } from 'react';
 import BeforeLoginNavbar from './components/BeforeLoginNavbar';
 import AfterLoginNavbar from './components/AfterLoginNavbar';
+import RequireAuth from './components/RequireAuth';
+import { AuthProvider, useAuth } from './context/AuthContext';
 import HomePage from './HomePage/homepage';
 import LearnPage from './learnpage/LearnPage';
 import LearnCourseOverview from './learnpage/CourseOverview';
@@ -23,7 +25,6 @@ import Quiz1Page from './coursemodule/Quiz1Page';
 import QuizAnswer from './coursemodule/QuizAnswer';
 import AssignmentPage from './coursemodule/AssignmentPage';
 import NotificationPage from './coursemodule/components/NotificationPage';
-import ChatPage from './coursemodule/components/ChatPage';
 import ChatWindowPage from './coursemodule/components/ChatWindowPage';
 import AnnouncementPage from './learnpage/Announcement';
 import CourseDetails from './CourseDetails/homepage';
@@ -46,7 +47,7 @@ import NotFound from './pages/NotFound';
 
 const AppRoutes = () => {
   const location = useLocation();
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const { isAuthenticated } = useAuth();
   const [isProfileIncomplete, setIsProfileIncomplete] = useState(true);
 
   const handlePaySubmit = () => {
@@ -70,54 +71,57 @@ const AppRoutes = () => {
   ];
 
   const shouldShowNavBar = !excludedNavRoutes.includes(location.pathname);
-  const forceAfterNavbar = ['/myProfile', '/settings', '/communication-preferences', '/calendar-sync', '/my-accomplishments', '/help-center', '/my-purchases', '/payment', '/certificate', '/account-notifications', '/refunds', '/ticket-request', '/setup-account'];
-  const showCertificateNavbar = location.pathname.startsWith('/certificate') || location.pathname.startsWith('/thank-instructor');
-  const showAfterNavbar = isLoggedIn || forceAfterNavbar.includes(location.pathname) || showCertificateNavbar;
 
   return (
     <>
-      {shouldShowNavBar && (showAfterNavbar ? <AfterLoginNavbar /> : <BeforeLoginNavbar />)}
+      {shouldShowNavBar && (isAuthenticated ? <AfterLoginNavbar /> : <BeforeLoginNavbar />)}
       <Routes>
+        {/* Public routes */}
         <Route path="/" element={<HomePage />} />
-        <Route path="/login" element={<LoginPage setIsLoggedIn={setIsLoggedIn} />} />
-        <Route path="/home" element={<Home setIsLoggedIn={setIsLoggedIn} isLoggedIn={isLoggedIn} />} />
-        <Route path="/signup" element={<SignUp setIsLoggedIn={setIsLoggedIn} />} />
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/signup" element={<SignUp />} />
         <Route path="/phone" element={<PhoneNumber />} />
-        <Route path="/verification" element={<Verification setIsLoggedIn={setIsLoggedIn} />} />
-        <Route path="/course-enrolled" element={<Enroll setIsLoggedIn={setIsLoggedIn} />} />
-        <Route path="/profile" element={<ProfilePopup isOpen={isProfileIncomplete} onClose={handlePaySubmit} />} />
+        <Route path="/verification" element={<Verification />} />
         <Route path="/nocoupon" element={<Nocoupon />} />
-        <Route path="/learnPage" element={<LearnPage />} />
-        <Route path="/course-overview/python" element={<LearnCourseOverview />} />
-        <Route path="/course-overview/web" element={<LearnCourseOverview />} />
-        <Route path="/next-video-screen" element={<NextVideoScreen />} />
-        <Route path="/learnpage/modulepage" element={<ModulePage />} />
-        <Route path="/module-page" element={<ModulePage />} />
         <Route path="/enroll" element={<EnrollPage />} />
-        <Route path="/myProfile" element={<MyProfile />} />
         <Route path="/courses" element={<CourseOverview />} />
         <Route path="/courses/advanced-frontend" element={<CourseDetails />} />
-        <Route path="/module1" element={<Module1Page />} />
-        <Route path="/assignment" element={<AssignmentPage />} />
-        <Route path="/quiz" element={<QuizPage />} />
-        <Route path="/quiz1" element={<Quiz1Page />} />
-        <Route path="/quiz-answer" element={<QuizAnswer />} />
-        <Route path="/notifications" element={<NotificationPage />} />
-        <Route path="/chatwindow" element={<ChatWindowPage />} />
-        <Route path="/announcements" element={<AnnouncementPage />} />
-        <Route path="/settings" element={<Settings />} />
-        <Route path="/communication-preferences" element={<CommunicationPreferences />} />
-        <Route path="/calendar-sync" element={<CalendarSync />} />
-        <Route path="/my-accomplishments" element={<MyAccomplishments />} />
         <Route path="/help-center" element={<HelpCenter />} />
-        <Route path="/my-purchases" element={<MyPurchases />} />
-        <Route path="/payment" element={<Payment />} />
-        <Route path="/certificate/:id" element={<Certificate />} />
-        <Route path="/thank-instructor/:id" element={<ThankInstructor />} />
-        <Route path="/account-notifications" element={<AccountNotifications />} />
-        <Route path="/refunds" element={<Refunds />} />
-        <Route path="/ticket-request" element={<TicketRequest />} />
-        <Route path="/setup-account" element={<SetupAccount />} />
+
+        {/* Protected routes */}
+        <Route element={<RequireAuth />}>
+          <Route path="/home" element={<Home />} />
+          <Route path="/course-enrolled" element={<Enroll />} />
+          <Route path="/profile" element={<ProfilePopup isOpen={isProfileIncomplete} onClose={handlePaySubmit} />} />
+          <Route path="/learnPage" element={<LearnPage />} />
+          <Route path="/course-overview/python" element={<LearnCourseOverview />} />
+          <Route path="/course-overview/web" element={<LearnCourseOverview />} />
+          <Route path="/next-video-screen" element={<NextVideoScreen />} />
+          <Route path="/learnpage/modulepage" element={<ModulePage />} />
+          <Route path="/module-page" element={<ModulePage />} />
+          <Route path="/myProfile" element={<MyProfile />} />
+          <Route path="/module1" element={<Module1Page />} />
+          <Route path="/assignment" element={<AssignmentPage />} />
+          <Route path="/quiz" element={<QuizPage />} />
+          <Route path="/quiz1" element={<Quiz1Page />} />
+          <Route path="/quiz-answer" element={<QuizAnswer />} />
+          <Route path="/notifications" element={<NotificationPage />} />
+          <Route path="/chatwindow" element={<ChatWindowPage />} />
+          <Route path="/announcements" element={<AnnouncementPage />} />
+          <Route path="/settings" element={<Settings />} />
+          <Route path="/communication-preferences" element={<CommunicationPreferences />} />
+          <Route path="/calendar-sync" element={<CalendarSync />} />
+          <Route path="/my-accomplishments" element={<MyAccomplishments />} />
+          <Route path="/my-purchases" element={<MyPurchases />} />
+          <Route path="/payment" element={<Payment />} />
+          <Route path="/certificate/:id" element={<Certificate />} />
+          <Route path="/thank-instructor/:id" element={<ThankInstructor />} />
+          <Route path="/account-notifications" element={<AccountNotifications />} />
+          <Route path="/refunds" element={<Refunds />} />
+          <Route path="/ticket-request" element={<TicketRequest />} />
+          <Route path="/setup-account" element={<SetupAccount />} />
+        </Route>
+
         <Route path="*" element={<NotFound />} />
       </Routes>
       <ChatBot />
@@ -128,7 +132,9 @@ const AppRoutes = () => {
 function App() {
   return (
     <Router>
-      <AppRoutes />
+      <AuthProvider>
+        <AppRoutes />
+      </AuthProvider>
     </Router>
   );
 }

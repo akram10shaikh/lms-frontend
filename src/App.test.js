@@ -1,6 +1,36 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { GoogleOAuthProvider } from '@react-oauth/google';
+import axios from 'axios';
 import App from './App';
+import { getSafeRedirectPath } from './api/authClient';
+
+jest.mock('axios', () => {
+  const mockAxios = {
+    get: jest.fn(),
+    post: jest.fn(),
+    create: jest.fn(),
+  };
+  mockAxios.create.mockReturnValue(mockAxios);
+  return mockAxios;
+});
+
+const originalApiUrl = process.env.REACT_APP_API_URL;
+
+beforeEach(() => {
+  jest.clearAllMocks();
+  axios.create.mockReturnValue(axios);
+  delete process.env.REACT_APP_API_URL;
+  axios.get.mockRejectedValue({ response: { status: 401 } });
+  axios.post.mockRejectedValue({ response: { status: 401 } });
+});
+
+afterAll(() => {
+  if (originalApiUrl !== undefined) {
+    process.env.REACT_APP_API_URL = originalApiUrl;
+  } else {
+    delete process.env.REACT_APP_API_URL;
+  }
+});
 
 const renderAppAt = (path = '/') => {
   window.history.pushState({}, 'Test page', path);
@@ -32,13 +62,6 @@ test('navbar Filters button navigates to /courses', () => {
   expect(window.location.pathname).toBe('/courses');
 });
 
-test('/home wires Redeem Now to /enroll and has no dead # links', () => {
-  const { container } = renderAppAt('/home');
-  const redeemLink = screen.getByRole('link', { name: /Redeem Now/i });
-  expect(redeemLink).toHaveAttribute('href', '/enroll');
-  expect(container.querySelectorAll('a[href="#"]')).toHaveLength(0);
-});
-
 test('/login and /courses/advanced-frontend have no dead # links', () => {
   const { container: loginContainer, unmount } = renderAppAt('/login');
   expect(loginContainer.querySelectorAll('a[href="#"]')).toHaveLength(0);
@@ -48,8 +71,107 @@ test('/login and /courses/advanced-frontend have no dead # links', () => {
   expect(courseContainer.querySelectorAll('a[href="#"]')).toHaveLength(0);
 });
 
-test('/payment Continue to Payment navigates to /my-purchases', () => {
+test('unauthenticated users are redirected to /login from private routes', async () => {
+  for (const privatePath of ['/home', '/myProfile', '/payment', '/settings']) {
+    const { unmount } = renderAppAt(privatePath);
+    await waitFor(() => {
+      expect(window.location.pathname).toBe('/login');
+    });
+    expect(screen.getByRole('button', { name: /Login to Learn/i })).toBeInTheDocument();
+    unmount();
+  }
+});
+
+test('login fails closed when REACT_APP_API_URL is not configured', async () => {
+  renderAppAt('/login');
+  fireEvent.change(screen.getByPlaceholderText(/Enter Email/i), {
+    target: { value: 'student@example.com' },
+  });
+  fireEvent.change(screen.getByPlaceholderText(/Enter Password/i), {
+    target: { value: 'secret123' },
+  });
+  fireEvent.click(screen.getByRole('button', { name: /Login to Learn/i }));
+
+  expect(await screen.findByRole('alert')).toHaveTextContent(/not configured/i);
+  expect(window.location.pathname).toBe('/login');
+  expect(axios.post).not.toHaveBeenCalled();
+});
+
+test('login rejects invalid credentials returned by backend', async () => {
+  process.env.REACT_APP_API_URL = 'https://api.example.com';
+  axios.post.mockRejectedValueOnce({
+    response: { status: 401, data: { detail: 'Invalid email or password' } },
+  });
+
+  renderAppAt('/login');
+  fireEvent.change(screen.getByPlaceholderText(/Enter Email/i), {
+    target: { value: 'student@example.com' },
+  });
+  fireEvent.change(screen.getByPlaceholderText(/Enter Password/i), {
+    target: { value: 'wrongpass' },
+  });
+  fireEvent.click(screen.getByRole('button', { name: /Login to Learn/i }));
+
+  expect(await screen.findByRole('alert')).toHaveTextContent(/Invalid email or password/i);
+  expect(window.location.pathname).toBe('/login');
+});
+
+test('authenticated login allows /home, /payment, and clears session on logout', async () => {
+  process.env.REACT_APP_API_URL = 'https://api.example.com';
+  axios.post.mockResolvedValueOnce({
+    data: { user: { id: 1, email: 'student@example.com', name: 'Student' } },
+  });
+
+  const { container } = renderAppAt('/home');
+  await waitFor(() => {
+    expect(window.location.pathname).toBe('/login');
+  });
+
+  fireEvent.change(screen.getByPlaceholderText(/Enter Email/i), {
+    target: { value: 'student@example.com' },
+  });
+  fireEvent.change(screen.getByPlaceholderText(/Enter Password/i), {
+    target: { value: 'ValidPass123!' },
+  });
+  fireEvent.click(screen.getByRole('button', { name: /Login to Learn/i }));
+
+  await waitFor(() => {
+    expect(window.location.pathname).toBe('/home');
+  });
+  const redeemLink = await screen.findByRole('link', { name: /Redeem Now/i });
+  expect(redeemLink).toHaveAttribute('href', '/enroll');
+  expect(container.querySelectorAll('a[href="#"]')).toHaveLength(0);
+
+  // Logout clears session and returns to /login
+  axios.post.mockResolvedValueOnce({ data: { detail: 'Logged out' } });
+  fireEvent.click(screen.getByAltText(/Profile/i));
+  fireEvent.click(await screen.findByRole('button', { name: /Logout/i }));
+
+  await waitFor(() => {
+    expect(window.location.pathname).toBe('/login');
+  });
+});
+
+test('authenticated /payment Continue to Payment navigates to /my-purchases', async () => {
+  process.env.REACT_APP_API_URL = 'https://api.example.com';
+  axios.get.mockResolvedValueOnce({
+    data: { user: { id: 1, email: 'student@example.com', name: 'Student' } },
+  });
+
   renderAppAt('/payment');
-  fireEvent.click(screen.getByRole('button', { name: /Continue to Payment/i }));
-  expect(window.location.pathname).toBe('/my-purchases');
+  const continueBtn = await screen.findByRole('button', { name: /Continue to Payment/i });
+  fireEvent.click(continueBtn);
+
+  await waitFor(() => {
+    expect(window.location.pathname).toBe('/my-purchases');
+  });
+});
+
+test('getSafeRedirectPath blocks open redirects and auth loops', () => {
+  expect(getSafeRedirectPath('//evil.com')).toBe('/home');
+  expect(getSafeRedirectPath('https://evil.com/phish')).toBe('/home');
+  expect(getSafeRedirectPath('/\\evil.com')).toBe('/home');
+  expect(getSafeRedirectPath('/login')).toBe('/home');
+  expect(getSafeRedirectPath('/signup')).toBe('/home');
+  expect(getSafeRedirectPath('/myProfile')).toBe('/myProfile');
 });

@@ -3,7 +3,8 @@ import { useNavigate, Link } from 'react-router-dom';
 import { FaEye, FaEyeSlash } from 'react-icons/fa';
 import logo from './image/logo.png';
 import { GoogleLogin } from '@react-oauth/google';
-import axios from 'axios';
+import { useAuth } from '../context/AuthContext';
+import { getSafeErrorMessage } from '../api/authClient';
 import './SignUp.css';
 
 const SignupPage = () => {
@@ -19,6 +20,8 @@ const SignupPage = () => {
     role: 'student',
   });
   const navigate = useNavigate();
+  const { loginWithGoogle } = useAuth();
+  const [authError, setAuthError] = useState('');
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -47,20 +50,12 @@ const SignupPage = () => {
   };
 
   const handleGoogleLogin = async (credentialResponse) => {
-    const apiUrl = process.env.REACT_APP_API_URL;
-    if (!apiUrl) {
-      alert("API URL is not configured. Please contact support.");
-      return;
-    }
+    setAuthError('');
     try {
-      const res = await axios.post(
-        `${apiUrl}/accounts/google-login/`,
-        { token: credentialResponse.credential }
-      );
-      alert(res.data.message || "Google Sign-In successful!");
+      await loginWithGoogle(credentialResponse?.credential);
       navigate('/phone');
     } catch (err) {
-      alert("Google Sign-In failed");
+      setAuthError(getSafeErrorMessage(err, 'Google Sign-In failed. Please try again.'));
     }
   };
 
@@ -78,6 +73,11 @@ const SignupPage = () => {
               Start your journey with a <span className="highlight">sign up</span> to learn.
             </h3>
             <form className="signup-form" onSubmit={handleSubmit}>
+              {authError && (
+                <div role="alert" style={{ color: '#b91c1c', background: '#fef2f2', border: '1px solid #fecaca', borderRadius: 8, padding: '10px 12px', marginBottom: 12, fontSize: 14 }}>
+                  {authError}
+                </div>
+              )}
               <div className="form-group">
                 <div className="input-wrapper">
                   <label>Full Name</label>
