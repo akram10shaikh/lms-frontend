@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState } from 'react'
 import './homepage.css'
 import bulletIcon from './icons/bullet.svg'
 import certIcon from './icons/certificate.svg'
@@ -21,6 +21,8 @@ function Item({title, desc, icon}){
 }
 
 export default function LearnSection(){
+  const [showFullDesc, setShowFullDesc] = useState(false)
+
   return (
     <section className="learn-section">
       <div className="learn-inner">
@@ -49,7 +51,19 @@ export default function LearnSection(){
 
         <div className="course-description">
           <h4>Description</h4>
-          <p>The Advanced Front-End Programming course sharpens students’ critical thinking, creativity, and analytical skills, empowering them to effectively tackle complex challenges in web development. <a href="#">View More.....</a></p>
+          <p>
+            The Advanced Front-End Programming course sharpens students’ critical thinking, creativity, and analytical skills, empowering them to effectively tackle complex challenges in web development.
+            {showFullDesc && (
+              <> You will build responsive interfaces, master component architecture, state management, and modern front-end tooling through hands-on projects and guided reviews.</>
+            )}{' '}
+            <button
+              type="button"
+              onClick={() => setShowFullDesc((prev) => !prev)}
+              style={{ background: 'none', border: 'none', padding: 0, color: '#2563eb', cursor: 'pointer', font: 'inherit', textDecoration: 'underline' }}
+            >
+              {showFullDesc ? 'Show Less' : 'View More'}
+            </button>
+          </p>
         </div>
       </div>
     </section>

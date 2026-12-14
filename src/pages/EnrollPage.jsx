@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
 function EnrollPage({ showLoadingMessage }) {
 
     const originalPrice = 3500;
@@ -144,9 +145,9 @@ function EnrollPage({ showLoadingMessage }) {
 
                         <p className="text-sm">
                             By completing your purchase, you agree to these{" "}
-                            <a href="#" className="text-blue-600 font-semibold">
+                            <Link to="/help-center" className="text-blue-600 font-semibold">
                                 Terms of Use
-                            </a>
+                            </Link>
                         </p>
                     </div>
 

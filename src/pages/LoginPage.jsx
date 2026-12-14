@@ -1,8 +1,7 @@
 import React, { useState } from "react";
 import { FaEye, FaEyeSlash } from 'react-icons/fa';
 import { useGoogleLogin } from "@react-oauth/google";
-import axios from 'axios';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { FiLock, FiMail } from "react-icons/fi";
 
 const LoginPage = ({ setIsLoggedIn }) => {
@@ -105,7 +104,7 @@ const LoginPage = ({ setIsLoggedIn }) => {
                     setPassword(e.target.value);
                     setPasswordError("");
                   }}
-                  placeholder="Create Password"
+                  placeholder="Enter Password"
                   className={`w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 ${passwordError ? "border-red-500 focus:ring-red-500" : "border-gray-300 focus:ring-blue-500"}`}
                 />
                 <div
@@ -117,9 +116,9 @@ const LoginPage = ({ setIsLoggedIn }) => {
               </div>
               {passwordError && <p className="text-sm text-red-500 mt-1">{passwordError}</p>}
               <div className="text-right mt-1">
-                <a href="#" className="text-sm text-blue-600 hover:underline">
-                  Forget Password?
-                </a>
+                <Link to="/help-center" className="text-sm text-blue-600 hover:underline">
+                  Forgot Password?
+                </Link>
               </div>
             </div>
             <button
@@ -131,7 +130,7 @@ const LoginPage = ({ setIsLoggedIn }) => {
             </button>
             <div className="flex items-center justify-center gap-4">
               <hr className="w-1/3 border-t border-gray-300" />
-              <span className="text-sm text-gray-500">Or continue with email</span>
+              <span className="text-sm text-gray-500">Or continue with</span>
               <hr className="w-1/3 border-t border-gray-300" />
             </div>
             <button
@@ -148,19 +147,19 @@ const LoginPage = ({ setIsLoggedIn }) => {
             </button>
             <p className="text-sm text-center text-gray-600">
               New to LearnPro?{" "}
-              <a href="/signup" className="text-blue-600 hover:underline font-medium">
+              <Link to="/signup" className="text-blue-600 hover:underline font-medium">
                 Sign Up
-              </a>
+              </Link>
             </p>
             <p className="text-xs text-gray-500 text-center">
               By continuing, you agree to the{" "}
-              <a href="#" className="text-blue-500 hover:underline">
+              <Link to="/help-center" className="text-blue-500 hover:underline">
                 Terms of Service
-              </a>{" "}
+              </Link>{" "}
               applicable to LearnPro and confirm you have read our{" "}
-              <a href="#" className="text-blue-500 hover:underline">
+              <Link to="/help-center" className="text-blue-500 hover:underline">
                 Privacy Policy
-              </a>
+              </Link>
               .
             </p>
           </form>

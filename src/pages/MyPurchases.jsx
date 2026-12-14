@@ -1,22 +1,15 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faPython, faShieldAlt } from '@fortawesome/free-brands-svg-icons';
 import { faNetworkWired, faShieldVirus, faArrowLeft } from '@fortawesome/free-solid-svg-icons';
 import Footer from '../HomePage/footer';
+import useIsMobile from '../hooks/useIsMobile';
 
 const MyPurchases = () => {
   const navigate = useNavigate();
-  const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
+  const isMobile = useIsMobile();
   const [activeTab, setActiveTab] = useState('courses');
-
-  useEffect(() => {
-    const handleResize = () => {
-      setIsMobile(window.innerWidth < 768);
-    };
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
 
   const purchases = [
     {

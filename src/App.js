@@ -42,6 +42,7 @@ import Refunds from './pages/Refunds';
 import TicketRequest from './pages/TicketRequest';
 import ChatBot from './components/ChatBot';
 import SetupAccount from './pages/SetupAccount';
+import NotFound from './pages/NotFound';
 
 const AppRoutes = () => {
   const location = useLocation();
@@ -83,7 +84,7 @@ const AppRoutes = () => {
         <Route path="/signup" element={<SignUp setIsLoggedIn={setIsLoggedIn} />} />
         <Route path="/phone" element={<PhoneNumber />} />
         <Route path="/verification" element={<Verification setIsLoggedIn={setIsLoggedIn} />} />
-        <Route path="/enroll" element={<Enroll setIsLoggedIn={setIsLoggedIn} />} />
+        <Route path="/course-enrolled" element={<Enroll setIsLoggedIn={setIsLoggedIn} />} />
         <Route path="/profile" element={<ProfilePopup isOpen={isProfileIncomplete} onClose={handlePaySubmit} />} />
         <Route path="/nocoupon" element={<Nocoupon />} />
         <Route path="/learnPage" element={<LearnPage />} />
@@ -117,6 +118,7 @@ const AppRoutes = () => {
         <Route path="/refunds" element={<Refunds />} />
         <Route path="/ticket-request" element={<TicketRequest />} />
         <Route path="/setup-account" element={<SetupAccount />} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
       <ChatBot />
     </>
