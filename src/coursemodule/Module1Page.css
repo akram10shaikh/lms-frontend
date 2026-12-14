@@ -1,3 +1,5 @@
+@import '../styles/courseShared.css';
+
 /* Module1Page-specific styles (shared shell styles live in components/CourseShell.css) */
 /* Main Course Section */
 .course-main {
@@ -248,41 +250,6 @@
 
 }
 
-.footer-section h5 {
-  font-size: 16px;
-  font-weight: 600;
-  margin-bottom: 12px;
-}
-
-.footer-section a {
-  font-size: 14px;
-  color: #6b7280;
-  text-decoration: none;
-  display: block;
-  transition: color 0.3s ease;
-}
-
-.footer-section p{
-  margin-top: -5px !important;
-}
-
-.footer-section a:hover,
-.footer-section p:hover {
-  color: #2563eb;
-  text-decoration: underline;
-}
-
-.footer-store {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.footer-store img {
-  width: 140px;
-  height: auto;
-  cursor: pointer;
-}
 /* ===== Responsive Design ===== */
 @media (max-width: 1024px) {
   .dashboard-body {

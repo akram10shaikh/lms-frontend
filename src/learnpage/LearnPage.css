@@ -1,3 +1,5 @@
+@import '../styles/courseShared.css';
+
 /* Layout and container */
 .learning-container {
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -301,61 +303,7 @@ main {
 }
 
 .batch-details {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 20px;
-  align-items: flex-start;
-  padding-bottom: 20px;
   border-bottom: 1px solid #f3f4f6;
-}
-
-.batch-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  min-width: 200px;
-}
-
-
-.batch-item a {
-  color: #3b82f6;
-  font-weight: 500;
-  font-size: 14px;
-  text-decoration: none;
-}
-
-.batch-item p {
-  font-size: 14px;
-  color: #6b7280;
-  margin: 0;
-}
-
-/* Meeting box right */
-.meeting-box {
-  border: 1px solid #c7d2fe;
-  border-radius: 12px;
-  padding: 12px 16px;
-  text-align: center;
-  min-width: 180px;
-  background-color: #fff;
-  box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.1);
-}
-
-.meeting-status {
-  font-size: 14px;
-  color: #6b7280;
-  margin-bottom: 8px;
-}
-
-.join-btn {
-  background-color: #3b82f6;
-  color: #fff;
-  border: none;
-  padding: 6px 14px;
-  border-radius: 6px;
-  font-size: 14px;
-  cursor: pointer;
 }
 
 .join-btn.disabled {
@@ -499,8 +447,6 @@ main {
   }
   
   .footer-section h5 {
-    font-size: 16px;
-    font-weight: 600;
     margin-bottom: 10px;
     color: #111827;
   }
@@ -520,27 +466,7 @@ main {
   margin-right: 30px;
 }
 
-
-.footer-section a {
-  font-size: 14px;
-  color: #6b7280;
-  text-decoration: none;
-  transition: color 0.3s;
-}
-
-.footer-section a:hover {
-  color: #2563eb;
-}
-  
-  .footer-store {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-  
   .footer-store img {
-    width: 140px;
-    height: auto;
     object-fit: contain;
   }
 
