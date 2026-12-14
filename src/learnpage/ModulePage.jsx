@@ -169,7 +169,7 @@ const ModulePage = () => {
                             <li key={index} className={`content-item ${item.completed ? 'completed' : ''}`}>
                               <FontAwesomeIcon icon={getIcon(item.type, item.completed)} className={`content-icon ${item.completed ? 'check-icon' : ''}`} />
                               <div className="content-text">
-                                <a href="#" className="content-link">{item.title}</a>
+                                <Link to="/next-video-screen" className="content-link">{item.title}</Link>
                                 <span className="content-meta">{item.duration} <em>(Approximately)</em></span>
                               </div>
                               {!item.completed && item.type === 'video' && (
@@ -190,7 +190,7 @@ const ModulePage = () => {
                             <li key={index} className={`content-item ${item.completed ? 'completed' : ''}`}>
                               <FontAwesomeIcon icon={getTypeIcon(item.type)} className="content-icon" />
                               <div className="content-text">
-                                <a href="#" className="content-link">{item.title}</a>
+                                <Link to="/next-video-screen" className="content-link">{item.title}</Link>
                                 <span className="content-meta">{item.duration}</span>
                               </div>
                             </li>
@@ -231,7 +231,7 @@ const ModulePage = () => {
                             <li key={index} className={`content-item ${item.completed ? 'completed' : ''}`}>
                               <FontAwesomeIcon icon={getTypeIcon(item.type)} className="content-icon" />
                               <div className="content-text">
-                                <a href="#" className="content-link">{item.title}</a>
+                                <Link to="/next-video-screen" className="content-link">{item.title}</Link>
                                 <span className="content-meta">{item.duration}</span>
                               </div>
                             </li>
@@ -249,7 +249,7 @@ const ModulePage = () => {
                             <li key={index} className={`content-item ${item.completed ? 'completed' : ''}`}>
                               <FontAwesomeIcon icon={getIcon(item.type, item.completed)} className={`content-icon ${item.completed ? 'check-icon' : ''}`} />
                               <div className="content-text">
-                                <a href="#" className="content-link">{item.title}</a>
+                                <Link to="/next-video-screen" className="content-link">{item.title}</Link>
                                 <span className="content-meta">{item.duration}</span>
                               </div>
                             </li>

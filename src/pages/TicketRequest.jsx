@@ -139,7 +139,7 @@ const TicketRequest = () => {
             
             <div style={styles.rowLast}>
               <span style={styles.label}>Reference Number</span>
-              <a href="#" style={styles.valueLink}>{ticketData.referenceNumber}</a>
+              <Link to="/help-center" style={styles.valueLink}>{ticketData.referenceNumber}</Link>
             </div>
           </div>
         </div>

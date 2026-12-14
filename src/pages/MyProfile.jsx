@@ -1,9 +1,11 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faIdCard, faPen } from '@fortawesome/free-solid-svg-icons';
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import avatar from '../assets/avatar.png';
 
 function MyProfile() {
+    const [profileError, setProfileError] = useState("");
 
     // For Profile Edit
     const [showProfilePopup, setShowProfilePopup] = useState(false);
@@ -24,8 +26,9 @@ function MyProfile() {
                 localStorage.setItem("profileImage", imageData); // Save to local storage
             };
             reader.readAsDataURL(file);
+            setProfileError("");
         } else {
-            alert("Please upload an image under 1MB.");
+            setProfileError("Please upload an image under 1MB.");
         }
     };
 
@@ -75,9 +78,10 @@ function MyProfile() {
     // Save Contact Information
     const saveContactInfo = () => {
         if (!email || !phone || !linkedin || !github) {
-            alert("Please fill all required fields.");
+            setProfileError("Please fill all required fields.");
             return;
         }
+        setProfileError("");
         const contactData = {
             email,
             phone,
@@ -116,9 +120,10 @@ function MyProfile() {
     // Save Experience
     const saveExperience = () => {
         if (!company || !role || !experienceStartMonth || !experienceStartYear) {
-            alert("Please fill all fields");
+            setProfileError("Please fill all fields.");
             return;
         }
+        setProfileError("");
 
         const experienceData = {
             company,
@@ -186,9 +191,10 @@ function MyProfile() {
     // Save Education 
     const saveEducation = () => {
         if (!institution || !degree || !educationStartMonth || !educationStartYear) {
-            alert("Please fill all required fields.");
+            setProfileError("Please fill all required fields.");
             return;
         }
+        setProfileError("");
 
         const educationData = {
             institution,
@@ -237,14 +243,6 @@ function MyProfile() {
     };
 
 
-    // Delete Education
-    const deleteEducation = () => {
-        if (window.confirm("Are you sure you want to delete?")) {
-            setSavedEducation(null);
-            localStorage.removeItem("education");
-        }
-    };
-
     // For Work Preferences
     const [showWorkPreferencesPopup, setShowWorkPreferencesPopup] = useState(false);
     const [preferredRole, setPreferredRole] = useState("");
@@ -274,7 +272,6 @@ function MyProfile() {
 
     // For Additional Info
     const [showAdditionalInfoPopup, setShowAdditionalInfoPopup] = useState(false);
-    const [resumeFile, setResumeFile] = useState(null);
     const [resumeName, setResumeName] = useState("");
     const [additionalLinks, setAdditionalLinks] = useState([{ platform: "LinkedIn", url: "" }]);
     const [savedAdditionalInfo, setSavedAdditionalInfo] = useState(null);
@@ -284,14 +281,14 @@ function MyProfile() {
         const file = e.target.files[0];
         if (file) {
             if (file.type !== "application/pdf") {
-                alert("Please upload a PDF file only.");
+                setProfileError("Please upload a PDF file only.");
                 return;
             }
             if (file.size > 5 * 1024 * 1024) {
-                alert("File size must be less than 5MB.");
+                setProfileError("File size must be less than 5MB.");
                 return;
             }
-            setResumeFile(file);
+            setProfileError("");
             setResumeName(file.name);
         }
     };
@@ -338,6 +335,12 @@ function MyProfile() {
     return (
         <section className="h-auto px-4 md:px-6 pt-32">
             <div className="mx-auto flex max-w-[1220px] flex-col gap-6">
+                {profileError && (
+                    <div role="alert" className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 flex items-center justify-between">
+                        <span>{profileError}</span>
+                        <button type="button" onClick={() => setProfileError("")} className="ml-4 font-semibold text-red-700">Dismiss</button>
+                    </div>
+                )}
                 <div className="lg:flex">
 
                 {/* Left section */}
@@ -372,6 +375,7 @@ function MyProfile() {
                                 {/* Profile Photo + Upload */}
                                 <img
                                     src={photoData.image}
+                                    alt="Profile preview"
                                     className="w-36 h-36 rounded-full border border-gray-600 mx-auto object-cover mt-4"
                                     style={{ imageRendering: 'auto' }}
                                 />
@@ -1163,7 +1167,7 @@ function MyProfile() {
 
                                                     {/* Certificate Link */}
                                                     <div className="mt-3">
-                                                        <a href="#" className="text-blue-600 text-sm font-medium hover:underline">View Certificate</a>
+                                                        <Link to="/certificate/1" className="text-blue-600 text-sm font-medium hover:underline">View Certificate</Link>
                                                         <p className="text-xs text-gray-500 mt-1">Completed August 2024</p>
                                                     </div>
                                                 </div>

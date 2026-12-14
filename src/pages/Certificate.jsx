@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faChevronRight, faStar, faCheck, faDownload } from '@fortawesome/free-solid-svg-icons';
 import Footer from '../HomePage/footer';
@@ -7,7 +7,6 @@ import useIsMobile from '../hooks/useIsMobile';
 
 const Certificate = () => {
   const isMobile = useIsMobile();
-  const { id } = useParams();
 
   // Certificate data (in real app, fetch based on id)
   const certificateData = {

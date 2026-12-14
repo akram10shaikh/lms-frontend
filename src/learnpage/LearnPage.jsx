@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import './LearnPage.css';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faClock, faLink, faKey, faFileAlt, faPlay } from '@fortawesome/free-solid-svg-icons';
@@ -51,21 +51,21 @@ const LearningDashboard = () => {
       <div className="batch-item">
         <FontAwesomeIcon icon={faClock} />
         <div>
-          <a href="#">Meeting timing</a>
+          <span className="font-medium text-blue-600">Meeting timing</span>
           <p>10:30 AM - 3:00 PM</p>
         </div>
       </div>
       <div className="batch-item">
         <FontAwesomeIcon icon={faLink} />
         <div>
-          <a href="#">Meeting Link</a>
+          <a href="https://meet.google.com/abc-de" target="_blank" rel="noopener noreferrer">Meeting Link</a>
           <p>https://meet.google.com/abc-de</p>
         </div>
       </div>
       <div className="batch-item">
         <FontAwesomeIcon icon={faKey} />
         <div>
-          <a href="#">Meeting Password</a>
+          <span className="font-medium text-blue-600">Meeting Password</span>
           <p>923 9146</p>
         </div>
       </div>
@@ -79,7 +79,7 @@ const LearningDashboard = () => {
       <div className="left-content">
         <FontAwesomeIcon icon={faFileAlt} />
         <div>
-          <a href="#">Module Quiz: Introduction to Python development</a>
+          <Link to="/quiz">Module Quiz: Introduction to Python development</Link>
           <p>Graded Quiz</p>
         </div>
       </div>
@@ -96,7 +96,7 @@ const LearningDashboard = () => {
       <div className="left-content">
         <FontAwesomeIcon icon={faFileAlt} />
         <div>
-          <a href="#">Submit your assignment</a>
+          <Link to="/assignment">Submit your assignment</Link>
           <p>Graded Assignment</p>
         </div>
       </div>
@@ -144,21 +144,21 @@ const LearningDashboard = () => {
       <div className="batch-item">
         <FontAwesomeIcon icon={faClock} />
         <div>
-          <a href="#">Meeting timing</a>
+          <span className="font-medium text-blue-600">Meeting timing</span>
           <p>10:30 AM - 3:00 PM</p>
         </div>
       </div>
       <div className="batch-item">
         <FontAwesomeIcon icon={faLink} />
         <div>
-          <a href="#">Meeting Link</a>
+          <a href="https://meet.google.com/abc-de" target="_blank" rel="noopener noreferrer">Meeting Link</a>
           <p>https://meet.google.com/abc-de</p>
         </div>
       </div>
       <div className="batch-item">
         <FontAwesomeIcon icon={faKey} />
         <div>
-          <a href="#">Meeting Password</a>
+          <span className="font-medium text-blue-600">Meeting Password</span>
           <p>923 9146</p>
         </div>
       </div>
@@ -172,7 +172,7 @@ const LearningDashboard = () => {
       <div className="left-content">
         <FontAwesomeIcon icon={faFileAlt} />
         <div>
-          <a href="#">Module Quiz: Introduction to Web development</a>
+          <Link to="/quiz1">Module Quiz: Introduction to Web development</Link>
           <p>Graded Quiz</p>
         </div>
       </div>
@@ -189,7 +189,7 @@ const LearningDashboard = () => {
       <div className="left-content">
         <FontAwesomeIcon icon={faFileAlt} />
         <div>
-          <a href="#">Submit your assignment</a>
+          <Link to="/assignment">Submit your assignment</Link>
           <p>Graded Assignment</p>
         </div>
       </div>

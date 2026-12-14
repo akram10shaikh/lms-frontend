@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faBold, faItalic, faUnderline, faLink, faLinkSlash, faListUl, faListOl, faArrowLeft } from '@fortawesome/free-solid-svg-icons';
 import { faLinkedin } from '@fortawesome/free-brands-svg-icons';
@@ -9,8 +9,8 @@ import useIsMobile from '../hooks/useIsMobile';
 const ThankInstructor = () => {
   const isMobile = useIsMobile();
   const [message, setMessage] = useState('');
+  const [feedback, setFeedback] = useState('');
   const navigate = useNavigate();
-  const { id } = useParams();
 
   // Course and instructor data
   const courseData = {
@@ -39,10 +39,12 @@ const ThankInstructor = () => {
   ];
 
   const handleSubmit = () => {
-    if (message.trim()) {
-      alert('Thank you! Your message has been sent to the instructors.');
-      navigate('/my-accomplishments');
+    if (!message.trim()) {
+      setFeedback('Please enter a message for your instructors.');
+      return;
     }
+    setFeedback('Thank you! Your message has been sent to the instructors.');
+    navigate('/my-accomplishments', { state: { thankYouSent: true } });
   };
 
   const handleCancel = () => {
@@ -331,6 +333,12 @@ const ThankInstructor = () => {
             </button>
           </div>
         </div>
+
+        {feedback && (
+          <div role="alert" style={{ marginBottom: 16, padding: '10px 14px', borderRadius: 8, backgroundColor: '#fef2f2', color: '#b91c1c', border: '1px solid #fecaca', fontSize: 14 }}>
+            {feedback}
+          </div>
+        )}
 
         {/* Buttons */}
         <div style={styles.buttonsRow}>

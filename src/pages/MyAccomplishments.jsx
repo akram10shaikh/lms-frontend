@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import React from 'react';
+import { useNavigate } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faShare, faArrowLeft } from '@fortawesome/free-solid-svg-icons';
 import { faLinkedin } from '@fortawesome/free-brands-svg-icons';
@@ -8,7 +8,6 @@ import useIsMobile from '../hooks/useIsMobile';
 
 const MyAccomplishments = () => {
   const isMobile = useIsMobile();
-  const [thanksSent, setThanksSent] = useState({});
   const navigate = useNavigate();
 
   const accomplishments = [

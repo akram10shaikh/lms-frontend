@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faPlay, faChevronDown, faChevronUp, faChevronRight, faCalendar, faLink, faKey, faFileAlt, faBell } from '@fortawesome/free-solid-svg-icons';
+import { faPlay, faChevronDown, faCalendar, faLink, faKey, faFileAlt, faBell } from '@fortawesome/free-solid-svg-icons';
 import AfterNavbar from '../components/AfterLoginNavbar';
 import Footer from '../HomePage/footer';
 import './NextVideoScreen.css';

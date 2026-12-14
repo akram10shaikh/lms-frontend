@@ -30,10 +30,6 @@ const Dashboard = () => {
     navigate('/assignment')
   };
 
-  const goToNotifications = () => {
-  navigate("/notification");
-};
-
   const toggleAccordion = (index) => {
     setActiveIndex(activeIndex === index ? null : index);
   };
@@ -194,21 +190,21 @@ const Dashboard = () => {
       <div className="batch-item">
         <FontAwesomeIcon icon={faClock} />
         <div>
-          <a href="#">Meeting timing</a>
+          <span className="font-medium text-blue-600">Meeting timing</span>
           <p>10:30 AM - 3:00 PM</p>
         </div>
       </div>
       <div className="batch-item">
         <FontAwesomeIcon icon={faLink} />
         <div>
-          <a href="#">Meeting Link</a>
+          <a href="https://meet.google.com/abc-de" target="_blank" rel="noopener noreferrer">Meeting Link</a>
           <p>https://meet.google.com/abc-de</p>
         </div>
       </div>
       <div className="batch-item">
         <FontAwesomeIcon icon={faKey} />
         <div>
-          <a href="#">Meeting Password</a>
+          <span className="font-medium text-blue-600">Meeting Password</span>
           <p>923 9146</p>
         </div>
       </div>

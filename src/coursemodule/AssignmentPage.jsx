@@ -6,6 +6,7 @@ import SubmitPopup from "../popup/SubmitPopup";
 import Loaderpopup from "../popup/Loaderpopup";
 import MissingDetails from "../popup/MissingDetails";
 import LeaveContinue from "../popup/LeaveContinue";
+import useIsMobile from "../hooks/useIsMobile";
 
 const AssignmentPage2 = () => {
   const navigate = useNavigate();
@@ -16,24 +17,18 @@ const AssignmentPage2 = () => {
   const [showLoader, setShowLoader] = useState(false);
   const [showMissingPopup, setShowMissingPopup] = useState(false);
   const [showLeavePopup, setShowLeavePopup] = useState(false);
-  const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
-  const [isSmallMobile, setIsSmallMobile] = useState(window.innerWidth <= 480);
+  const [submitStatus, setSubmitStatus] = useState("");
+  const isMobile = useIsMobile(769);
+  const isSmallMobile = useIsMobile(481);
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   const modules = ["Module 1", "Module 2", "Module 3", "Module 4", "Module 5"];
 
   useEffect(() => {
-    const handleResize = () => {
-      setIsMobile(window.innerWidth <= 768);
-      setIsSmallMobile(window.innerWidth <= 480);
-      if (window.innerWidth > 768) {
-        setSidebarOpen(false);
-      }
-    };
-
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
+    if (!isMobile) {
+      setSidebarOpen(false);
+    }
+  }, [isMobile]);
 
   const handleFileUpload = (e) => {
     const files = Array.from(e.target.files);
@@ -511,6 +506,11 @@ const AssignmentPage2 = () => {
               </div>
             </div>
 
+            {submitStatus && (
+              <div role="status" style={{ marginBottom: 12, padding: "10px 14px", borderRadius: 8, backgroundColor: "#ecfdf5", color: "#065f46", border: "1px solid #a7f3d0", fontSize: 14 }}>
+                {submitStatus}
+              </div>
+            )}
             <button style={styles.submitBtn} onClick={() => {
               // Check if description is empty or no attachments
               if (!description.trim() && attachments.length === 0) {
@@ -545,7 +545,7 @@ const AssignmentPage2 = () => {
               // Show loader for 2 seconds then show success
               setTimeout(() => {
                 setShowLoader(false);
-                alert("Assignment submitted successfully!");
+                setSubmitStatus("Assignment submitted successfully!");
               }, 2000);
             }}
             onCancel={() => setShowSubmitPopup(false)}

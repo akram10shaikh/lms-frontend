@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import { Link } from 'react-router-dom'
 import './homepage.css'
 
 function AccordionItem({title, children}){
@@ -28,7 +29,7 @@ export default function CourseMaterial(){
 
         <AccordionItem title="HTML and CSS Basics">
           <div className="cm-panel-inner">
-            <a className="cm-link">Web Developing</a>
+            <Link className="cm-link" to="/courses">Web Developing</Link>
             <h4>Course Details</h4>
             <p>
               Hypertext Markup Language (HTML) is the foundation of website and web application development. It allows you to ensure that your content is understood by both segments of your audience: the people who watch, read, or listen to your content, and the computers that display it. In this course, learn how to craft excellent HTML with the pieces that HTML itself has to offer. Instructor Jen Simmons highlights all of the fundamental concepts you need to use HTML thoughtfully. She focuses on semantic markup: tagging content as what it is, and not just for formatting, convention, or convenience.

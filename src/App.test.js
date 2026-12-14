@@ -63,12 +63,14 @@ test('navbar Filters button navigates to /courses', () => {
 });
 
 test('/login and /courses/advanced-frontend have no dead # links', () => {
-  const { container: loginContainer, unmount } = renderAppAt('/login');
-  expect(loginContainer.querySelectorAll('a[href="#"]')).toHaveLength(0);
+  const { unmount } = renderAppAt('/login');
+  const loginHashLinks = screen.queryAllByRole('link').filter((a) => a.getAttribute('href') === '#');
+  expect(loginHashLinks).toHaveLength(0);
   unmount();
 
-  const { container: courseContainer } = renderAppAt('/courses/advanced-frontend');
-  expect(courseContainer.querySelectorAll('a[href="#"]')).toHaveLength(0);
+  renderAppAt('/courses/advanced-frontend');
+  const courseHashLinks = screen.queryAllByRole('link').filter((a) => a.getAttribute('href') === '#');
+  expect(courseHashLinks).toHaveLength(0);
 });
 
 test('unauthenticated users are redirected to /login from private routes', async () => {
@@ -84,7 +86,8 @@ test('unauthenticated users are redirected to /login from private routes', async
 
 test('login fails closed when REACT_APP_API_URL is not configured', async () => {
   renderAppAt('/login');
-  fireEvent.change(screen.getByPlaceholderText(/Enter Email/i), {
+  const emailInput = await screen.findByPlaceholderText(/Enter Email/i);
+  fireEvent.change(emailInput, {
     target: { value: 'student@example.com' },
   });
   fireEvent.change(screen.getByPlaceholderText(/Enter Password/i), {
@@ -104,7 +107,8 @@ test('login rejects invalid credentials returned by backend', async () => {
   });
 
   renderAppAt('/login');
-  fireEvent.change(screen.getByPlaceholderText(/Enter Email/i), {
+  const emailInput = await screen.findByPlaceholderText(/Enter Email/i);
+  fireEvent.change(emailInput, {
     target: { value: 'student@example.com' },
   });
   fireEvent.change(screen.getByPlaceholderText(/Enter Password/i), {
@@ -122,12 +126,13 @@ test('authenticated login allows /home, /payment, and clears session on logout',
     data: { user: { id: 1, email: 'student@example.com', name: 'Student' } },
   });
 
-  const { container } = renderAppAt('/home');
+  renderAppAt('/home');
   await waitFor(() => {
     expect(window.location.pathname).toBe('/login');
   });
 
-  fireEvent.change(screen.getByPlaceholderText(/Enter Email/i), {
+  const emailInput = await screen.findByPlaceholderText(/Enter Email/i);
+  fireEvent.change(emailInput, {
     target: { value: 'student@example.com' },
   });
   fireEvent.change(screen.getByPlaceholderText(/Enter Password/i), {
@@ -140,7 +145,8 @@ test('authenticated login allows /home, /payment, and clears session on logout',
   });
   const redeemLink = await screen.findByRole('link', { name: /Redeem Now/i });
   expect(redeemLink).toHaveAttribute('href', '/enroll');
-  expect(container.querySelectorAll('a[href="#"]')).toHaveLength(0);
+  const homeHashLinks = screen.queryAllByRole('link').filter((a) => a.getAttribute('href') === '#');
+  expect(homeHashLinks).toHaveLength(0);
 
   // Logout clears session and returns to /login
   axios.post.mockResolvedValueOnce({ data: { detail: 'Logged out' } });

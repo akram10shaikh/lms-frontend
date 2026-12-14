@@ -1,15 +1,13 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faPython, faShieldAlt } from '@fortawesome/free-brands-svg-icons';
-import { faNetworkWired, faShieldVirus, faArrowLeft } from '@fortawesome/free-solid-svg-icons';
+import { faArrowLeft } from '@fortawesome/free-solid-svg-icons';
 import Footer from '../HomePage/footer';
 import useIsMobile from '../hooks/useIsMobile';
 
 const MyPurchases = () => {
   const navigate = useNavigate();
   const isMobile = useIsMobile();
-  const [activeTab, setActiveTab] = useState('courses');
 
   const purchases = [
     {
@@ -303,8 +301,8 @@ const MyPurchases = () => {
                   <td style={styles.tdCenter}>{purchase.paymentType}</td>
                   <td style={styles.td}>
                     <div style={styles.actionsCell}>
-                      <a href="#" style={styles.linkBlue}>Invoice</a>
-                      <a href="#" style={styles.linkBlue}>Receipt</a>
+                      <Link to="/refunds" style={styles.linkBlue}>Invoice</Link>
+                      <Link to="/refunds" style={styles.linkBlue}>Receipt</Link>
                     </div>
                   </td>
                 </tr>

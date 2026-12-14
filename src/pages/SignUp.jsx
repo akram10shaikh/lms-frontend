@@ -39,13 +39,14 @@ const SignupPage = () => {
       confirm_password: formData.confirm_password.trim(),
     };
     if (!trimmed.full_name || !trimmed.email || !trimmed.phone_number || !trimmed.date_of_birth || !trimmed.password || !trimmed.confirm_password) {
-      alert("Please fill in all fields.");
+      setAuthError("Please fill in all fields.");
       return;
     }
     if (trimmed.password !== trimmed.confirm_password) {
-      alert("Passwords do not match.");
+      setAuthError("Passwords do not match.");
       return;
     }
+    setAuthError("");
     navigate('/phone');
   };
 

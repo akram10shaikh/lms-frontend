@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import './Module1Page.css';
 import Footer from '../HomePage/footer';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -192,35 +192,35 @@ const Dashboard = () => {
           <li>
   <FontAwesomeIcon icon={faVideo} className="li-icon" />
   <div className="li-text">
-    <a href="#">Introduction to Web development</a>
+    <Link to="/next-video-screen">Introduction to Web development</Link>
     <span>Video - 2 mins <em>(Approximately)</em></span>
   </div>
 </li>
 <li>
   <FontAwesomeIcon icon={faBookOpen} className="li-icon" />
   <div className="li-text">
-    <a href="#">Introduction to Web development fundamentals</a>
+    <Link to="/next-video-screen">Introduction to Web development fundamentals</Link>
     <span>Reading - 10 mins <em>(Approximately)</em></span>
   </div>
 </li>
 <li>
   <FontAwesomeIcon icon={faVideo} className="li-icon" />
   <div className="li-text">
-    <a href="#">Introduction to Web Development</a>
+    <Link to="/next-video-screen">Introduction to Web Development</Link>
     <span>Video - 2 mins <em>(Approximately)</em></span>
   </div>
 </li>
 <li>
   <FontAwesomeIcon icon={faBookOpen} className="li-icon" />
   <div className="li-text">
-    <a href="#">Introduction to Web Development fundamentals</a>
+    <Link to="/next-video-screen">Introduction to Web Development fundamentals</Link>
     <span>Reading - 10 mins <em>(Approximately)</em></span>
   </div>
 </li>
 <li>
   <FontAwesomeIcon icon={faVideo} className="li-icon" />
   <div className="li-text">
-    <a href="#">Introduction to Web Development</a>
+    <Link to="/next-video-screen">Introduction to Web Development</Link>
     <span>Video - 2 mins <em>(Approximately)</em></span>
   </div>
 </li>
@@ -237,7 +237,7 @@ const Dashboard = () => {
           <li>
             <FontAwesomeIcon icon={faFileAlt} className="li-icon"/> 
             <div className="li-text">
-            <a href="#">Introduction to Web Development</a>
+            <Link to="/next-video-screen">Introduction to Web Development</Link>
             <span>
               Video - 2 mins <em>(Approximately)</em>
             </span>
@@ -246,7 +246,7 @@ const Dashboard = () => {
           <li>
             <FontAwesomeIcon icon={faBookOpen} className="li-icon" /> 
             <div className="li-text">
-            <a href="#">Introduction to Web development fundamentals</a>{' '}
+            <Link to="/next-video-screen">Introduction to Web development fundamentals</Link>{' '}
             <span>
               Reading - 10 mins <em>(Approximately)</em>
             </span>
@@ -301,21 +301,21 @@ const Dashboard = () => {
           <li>
   <FontAwesomeIcon icon={faCheck} className="li-icon" />
   <div className="li-text">
-    <a href="#">Introduction to Web development</a>
+    <Link to="/next-video-screen">Introduction to Web development</Link>
     <span>Video - 2 mins <em>(Approximately)</em></span>
   </div>
 </li>
 <li>
   <FontAwesomeIcon icon={faCheck} className="li-icon" />
   <div className="li-text">
-    <a href="#">Introduction to Web development fundamentals</a>
+    <Link to="/next-video-screen">Introduction to Web development fundamentals</Link>
     <span>Reading - 10 mins <em>(Approximately)</em></span>
   </div>
 </li>
 <li>
   <FontAwesomeIcon icon={faVideo} className="li-icon" />
   <div className="li-text">
-    <a href="#">Introduction to Web Development</a>
+    <Link to="/next-video-screen">Introduction to Web Development</Link>
     <span>Video - 2 mins <em>(Approximately)</em></span>
   </div>
   <button className='sec2'>Resume</button>
@@ -323,7 +323,7 @@ const Dashboard = () => {
 <li>
   <FontAwesomeIcon icon={faBookOpen} className="li-icon" />
   <div className="li-text">
-    <a href="#">Introduction to Web Development fundamentals</a>
+    <Link to="/next-video-screen">Introduction to Web Development fundamentals</Link>
     <span>Reading - 10 mins <em>(Approximately)</em></span>
   </div>
 </li>
@@ -339,7 +339,7 @@ const Dashboard = () => {
           <li>
             <FontAwesomeIcon icon={faVideoCamera} className="li-icon"/> 
             <div className="li-text">
-            <a href="#">Introduction to Web Development</a>
+            <Link to="/next-video-screen">Introduction to Web Development</Link>
             <span>
               Video - 2 mins <em>(Approximately)</em>
             </span>
@@ -349,7 +349,7 @@ const Dashboard = () => {
           <li>
             <FontAwesomeIcon icon={faBookOpen} className="li-icon" /> 
             <div className="li-text">
-            <a href="#">Introduction to Web development fundamentals</a>{' '}
+            <Link to="/next-video-screen">Introduction to Web development fundamentals</Link>{' '}
             <span>
               Reading - 10 mins <em>(Approximately)</em>
             </span>

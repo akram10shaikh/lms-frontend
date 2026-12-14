@@ -1,27 +1,22 @@
 import React, { useState, useEffect } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import AfterNavbar from '../components/AfterLoginNavbar';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faUser, faEnvelope, faCalendar, faChevronDown, faChevronUp, faBars, faTrophy, faShoppingCart, faQuestionCircle, faCreditCard, faHeart, faBell, faTicketAlt } from '@fortawesome/free-solid-svg-icons';
+import { faUser, faEnvelope, faCalendar, faChevronDown, faChevronUp, faBars, faTrophy, faShoppingCart, faQuestionCircle, faCreditCard, faHeart, faTicketAlt } from '@fortawesome/free-solid-svg-icons';
+import useIsMobile from '../hooks/useIsMobile';
 
 const Settings = () => {
-  const navigate = useNavigate();
   const [expandedSection, setExpandedSection] = useState(null);
-  const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
+  const isMobile = useIsMobile(769);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   // Always default to 'account' since this is the Settings/Account page
   const [activeItem, setActiveItem] = useState('account');
 
   useEffect(() => {
-    const handleResize = () => {
-      setIsMobile(window.innerWidth <= 768);
-      if (window.innerWidth > 768) {
-        setSidebarOpen(false);
-      }
-    };
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
+    if (!isMobile) {
+      setSidebarOpen(false);
+    }
+  }, [isMobile]);
 
   const toggleSection = (section) => {
     setExpandedSection(expandedSection === section ? null : section);
