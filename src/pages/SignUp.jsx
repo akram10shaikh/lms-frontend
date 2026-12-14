@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { FaEye, FaEyeSlash } from 'react-icons/fa';
 import logo from './image/logo.png';
-import { GoogleLogin } from '@react-oauth/google';
+import SafeGoogleLogin from "../components/SafeGoogleLogin";
 import { useAuth } from '../context/AuthContext';
 import { getSafeErrorMessage } from '../api/authClient';
 import './SignUp.css';
@@ -151,7 +151,7 @@ const SignupPage = () => {
               <button className="signup-btn" type="submit">Sign up to Learn</button>
               <div className="divider">Or continue with</div>
               <div className="google-btn">
-                <GoogleLogin
+                <SafeGoogleLogin
                   onSuccess={handleGoogleLogin}
                   onError={() => console.log("Login Failed")}
                   theme="filled_blue"

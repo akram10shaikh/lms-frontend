@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { GoogleLogin } from '@react-oauth/google';
+import SafeGoogleLogin from '../components/SafeGoogleLogin';
 
 const Verification = () => {
   const [otp, setOtp] = useState(['', '', '', '', '', '']);
@@ -266,7 +266,7 @@ const Verification = () => {
         </form>
         <div style={dividerStyle}>Or continue with email</div>
         <div style={googleButtonStyle}>
-          <GoogleLogin
+          <SafeGoogleLogin
             onSuccess={handleGoogleLoginSuccess}
             onError={handleGoogleLoginError}
             theme="filled_blue"

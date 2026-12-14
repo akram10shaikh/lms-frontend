@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { GoogleLogin } from '@react-oauth/google';
+import SafeGoogleLogin from '../components/SafeGoogleLogin';
 
 const countryCodes = [
   { code: '+93', name: 'Afghanistan' },
@@ -447,7 +447,7 @@ const PhoneNumber = () => {
         </form>
         <div style={dividerStyle}>Or continue with email</div>
         <div style={googleButtonStyle}>
-          <GoogleLogin
+          <SafeGoogleLogin
             onSuccess={handleGoogleLoginSuccess}
             onError={handleGoogleLoginError}
             theme="filled_blue"
