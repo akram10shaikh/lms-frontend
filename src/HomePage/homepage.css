@@ -272,3 +272,15 @@
   .footer-inner { text-align: center }
   .footer-columns { flex-wrap: wrap; gap: 36px }
 }
+
+@media (max-width: 640px) {
+  .homepage-root { padding: 84px 16px 24px 16px; }
+  .hero { padding: 24px 20px; }
+  .hero h1 { font-size: 36px; }
+  .hero:before { left: 20px; right: 20px; }
+  .hero-image { margin-right: 0; margin-bottom: 0; }
+  .trending-grid { grid-template-columns: 1fr; gap: 16px; }
+  .categories-grid { grid-template-columns: 1fr; gap: 16px; }
+  .benefits-right { flex-wrap: wrap; justify-content: flex-start; }
+  .small-card { width: 100%; box-sizing: border-box; }
+}
