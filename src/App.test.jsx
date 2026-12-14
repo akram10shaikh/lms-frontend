@@ -1,35 +1,32 @@
+import { vi } from 'vitest';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { GoogleOAuthProvider } from '@react-oauth/google';
 import axios from 'axios';
 import App from './App';
 import { getSafeRedirectPath } from './api/authClient';
 
-jest.mock('axios', () => {
+vi.mock('axios', () => {
   const mockAxios = {
-    get: jest.fn(),
-    post: jest.fn(),
-    create: jest.fn(),
+    get: vi.fn(),
+    post: vi.fn(),
+    create: vi.fn(),
   };
   mockAxios.create.mockReturnValue(mockAxios);
-  return mockAxios;
+  return { default: mockAxios };
 });
 
-const originalApiUrl = process.env.REACT_APP_API_URL;
-
 beforeEach(() => {
-  jest.clearAllMocks();
+  vi.clearAllMocks();
+  vi.unstubAllEnvs();
+  vi.stubEnv('VITE_API_URL', '');
+  vi.stubEnv('REACT_APP_API_URL', '');
   axios.create.mockReturnValue(axios);
-  delete process.env.REACT_APP_API_URL;
   axios.get.mockRejectedValue({ response: { status: 401 } });
   axios.post.mockRejectedValue({ response: { status: 401 } });
 });
 
 afterAll(() => {
-  if (originalApiUrl !== undefined) {
-    process.env.REACT_APP_API_URL = originalApiUrl;
-  } else {
-    delete process.env.REACT_APP_API_URL;
-  }
+  vi.unstubAllEnvs();
 });
 
 const renderAppAt = (path = '/') => {
@@ -101,7 +98,7 @@ test('login fails closed when REACT_APP_API_URL is not configured', async () => 
 });
 
 test('login rejects invalid credentials returned by backend', async () => {
-  process.env.REACT_APP_API_URL = 'https://api.example.com';
+  vi.stubEnv('VITE_API_URL', 'https://api.example.com');
   axios.post.mockRejectedValueOnce({
     response: { status: 401, data: { detail: 'Invalid email or password' } },
   });
@@ -121,7 +118,7 @@ test('login rejects invalid credentials returned by backend', async () => {
 });
 
 test('authenticated login allows /home, /payment, and clears session on logout', async () => {
-  process.env.REACT_APP_API_URL = 'https://api.example.com';
+  vi.stubEnv('VITE_API_URL', 'https://api.example.com');
   axios.post.mockResolvedValueOnce({
     data: { user: { id: 1, email: 'student@example.com', name: 'Student' } },
   });
@@ -159,7 +156,7 @@ test('authenticated login allows /home, /payment, and clears session on logout',
 });
 
 test('authenticated /payment Continue to Payment navigates to /my-purchases', async () => {
-  process.env.REACT_APP_API_URL = 'https://api.example.com';
+  vi.stubEnv('VITE_API_URL', 'https://api.example.com');
   axios.get.mockResolvedValueOnce({
     data: { user: { id: 1, email: 'student@example.com', name: 'Student' } },
   });

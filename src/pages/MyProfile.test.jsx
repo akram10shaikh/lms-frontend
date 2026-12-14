@@ -1,3 +1,4 @@
+import { vi } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import MyProfile from './MyProfile';
@@ -12,7 +13,7 @@ const renderProfile = () =>
 describe('MyProfile behavior', () => {
   beforeEach(() => {
     localStorage.clear();
-    jest.restoreAllMocks();
+    vi.restoreAllMocks();
   });
 
   test('renders all profile sections safely even with corrupt localStorage JSON', () => {
@@ -79,7 +80,7 @@ describe('MyProfile behavior', () => {
   });
 
   test('adds, edits, and deletes work experience', () => {
-    jest.spyOn(window, 'confirm').mockReturnValue(true);
+    vi.spyOn(window, 'confirm').mockReturnValue(true);
     renderProfile();
 
     fireEvent.click(screen.getByText(/\+ add work experiences/i));

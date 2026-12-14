@@ -1,14 +1,18 @@
 import axios from 'axios';
 
+const env = import.meta.env || {};
+
 export const AUTH_ENDPOINTS = {
-  LOGIN: process.env.REACT_APP_AUTH_LOGIN_PATH || '/accounts/login/',
-  GOOGLE_LOGIN: process.env.REACT_APP_AUTH_GOOGLE_LOGIN_PATH || '/accounts/google-login/',
-  LOGOUT: process.env.REACT_APP_AUTH_LOGOUT_PATH || '/accounts/logout/',
-  SESSION: process.env.REACT_APP_AUTH_SESSION_PATH || '/accounts/me/',
+  LOGIN: env.VITE_AUTH_LOGIN_PATH || env.REACT_APP_AUTH_LOGIN_PATH || '/accounts/login/',
+  GOOGLE_LOGIN:
+    env.VITE_AUTH_GOOGLE_LOGIN_PATH || env.REACT_APP_AUTH_GOOGLE_LOGIN_PATH || '/accounts/google-login/',
+  LOGOUT: env.VITE_AUTH_LOGOUT_PATH || env.REACT_APP_AUTH_LOGOUT_PATH || '/accounts/logout/',
+  SESSION: env.VITE_AUTH_SESSION_PATH || env.REACT_APP_AUTH_SESSION_PATH || '/accounts/me/',
 };
 
 export const getApiBaseUrl = () => {
-  const raw = process.env.REACT_APP_API_URL;
+  const currentEnv = import.meta.env || {};
+  const raw = currentEnv.VITE_API_URL || currentEnv.REACT_APP_API_URL;
   if (!raw || typeof raw !== 'string') {
     return '';
   }
